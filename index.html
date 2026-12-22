@@ -820,372 +820,403 @@ p{margin:0}
 .aform__ok p{color:var(--paper-muted)}
 @media (max-width:880px){.apply__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.aform__row{grid-template-columns:minmax(0,1fr)}}
+
+/* v11: графика и движение. Ночной город, луна, самолётик, цветные поля */
+.hero{background:linear-gradient(180deg,#140F22 0%,#241733 42%,#4A2540 74%,#7A3A4E 100%);padding-bottom:clamp(150px,17vw,260px)}
+.hero .glow{display:none}
+.sky{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(250px,31vw,480px);max-width:none}
+.sky--far{bottom:clamp(20px,3vw,50px)}
+.lit{animation:lit 5s ease-in-out infinite alternate}.lit:nth-of-type(3n){animation-delay:-2s;animation-duration:7s}
+@keyframes lit{from{opacity:.62}to{opacity:1}}
+.moon{position:absolute;left:55%;top:46%;width:min(118%,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 36% 32%,#F6E6C8,#EBD3A8 42%,#DDB477 100%);box-shadow:0 0 0 34px rgba(235,211,168,.09),0 0 0 78px rgba(235,211,168,.05)}
+.hero .facts{background:rgba(20,15,34,.86)}
+.hero .lead{color:#CFC5E0}
+.fly{position:absolute;pointer-events:none;max-width:none;overflow:visible}
+.fly__trail{fill:none;stroke:var(--saffron);stroke-width:4}
+.fly--hero .fly__trail{stroke:#D9647A;stroke-width:5}
+.fly--hero{left:-118%;top:-60px;width:236%;height:auto;z-index:0}
+.hero__grid{position:relative}.hero__copy,.hero__stage .layer{z-index:1}.hero__copy{position:relative}.hero__stage{z-index:1}.hero__stage .moon{z-index:-1}
+#gifts .cert-stage{margin-bottom:14px}
+.gcard__media .amt:not([aria-checked="true"]){background:#541A2C}
+.picker__label{justify-self:start;padding:3px 8px;margin-left:-8px;border-radius:6px;background:#6B2439}
+.bands{background:var(--ink)}
+.section{padding-block:clamp(72px,8.5vw,120px)}
+.gifts{--g:1}
+.fly--gifts{right:0;top:0;width:52%;height:auto}
+.gcard__media{--muted:#F0D5DC;--ink-4:rgba(255,255,255,.34);background:#6B2439;isolation:isolate;overflow:hidden}
+.gcard__media::before{content:"";position:absolute;inset:-130px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23DE97A3' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M30 30h60v60H30z'/%3E%3Cpath d='M60 17.6L102.4 60 60 102.4 17.6 60z'/%3E%3Cpath d='M60 0v17.6M60 102.4V120M0 60h17.6M102.4 60H120'/%3E%3C/svg%3E") 0 0/120px;animation:girih 40s linear infinite}
+@keyframes girih{to{transform:translate(120px,120px)}}
+.gcard__media--box{--muted:#D6E6EE;background:#2A4B60}
+.gcard__media--box::before{inset:auto;left:50%;top:48%;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:repeating-conic-gradient(rgba(141,179,200,.2) 0 11.25deg,transparent 0 22.5deg);border-radius:50%;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.gcard__media .hint{color:#D6E6EE}
+.box-status{color:#CFF3E3}
+.cert-stage{position:relative;--fan:1}
+.cert-stage::before,.cert-stage::after{content:"";position:absolute;inset:0;border-radius:20px;background:var(--saffron);transform:rotate(calc(var(--fan)*-7deg)) translate(calc(var(--fan)*-14px),calc(var(--fan)*-8px));transition:transform 1.2s var(--spring)}
+.cert-stage::after{background:var(--sky);transform:rotate(calc(var(--fan)*6deg)) translate(calc(var(--fan)*12px),calc(var(--fan)*-10px))}
+.cert-stage .cert{z-index:1}
+.cert-stage.is-shut{--fan:0}
+.gcard:hover .cert-stage{--fan:1.5}
+.niche{position:absolute;left:50%;top:50%;height:112%;width:auto;max-width:none;aspect-ratio:400/620;translate:-50% -50%;z-index:-1;overflow:visible}
+.journey__sticky{isolation:isolate}
+.niche path{transition:fill .9s var(--ease),stroke .9s var(--ease)}
+.niche .n1{fill:var(--n,#6B2439)}.niche .n2{fill:none;stroke:var(--saffron);stroke-width:3}
+.journey[data-step="1"]{--n:#2A4B60}.journey[data-step="2"]{--n:#8A6535}.journey[data-step="3"]{--n:#463A6B}.journey[data-step="4"]{--n:#2D6552}
+.rcp{--ink-2:#7D3049;--ink-3:#8F405A;--line:rgba(255,255,255,.16);--muted:#F0D3DA;--saffron:#EBD3A8;z-index:1;background:#6B2439;margin-block:40px}
+.rcp::before,.rcp::after{content:"";position:absolute;left:0;right:0;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath fill='%236B2439' d='M0 40V34C0 18 14 12 24 0C34 12 48 18 48 34V40z'/%3E%3C/svg%3E") 50% 0/48px 40px repeat-x}
+.rcp::before{bottom:calc(100% - 1px)}
+.rcp::after{top:calc(100% - 1px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='40'%3E%3Cpath fill='%236B2439' d='M0 0V6C0 22 14 28 24 40C34 28 48 22 48 6V0z'/%3E%3C/svg%3E")}
+.chat{--ink-2:#1C1630;--ink-3:#2C2446;--line:#2C2446;--muted:#A99FC0;rotate:2deg;box-shadow:0 34px 60px -24px rgba(20,6,14,.75)}
+.fly--rcp{right:-2%;top:-6%;width:56%;height:auto}
+.stat{position:relative;border:0;background:#5A2236;--muted:#F0D3DA}
+.stat:nth-child(2){background:#2A4B60;--muted:#D6E6EE}
+.stat:nth-child(3){background:var(--saffron);--muted:#3B2D1A;--text:#1A1430}
+.stat:nth-child(4){background:#3A3058;--muted:#D5CCE6}
+.stat__art{width:clamp(76px,9vw,112px);margin-bottom:clamp(8px,2vw,28px)}
+.stat__art svg{display:block;width:100%;overflow:visible}
+.stat__art text{font:800 17px var(--f-display)}
+.hand{transform-origin:48px 48px;animation:spin 6s linear infinite}.hand--h{animation-duration:36s}
+.ring,.tick{stroke-dasharray:1.02;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease) .2s}.tick{transition-duration:.6s;transition-delay:1.5s}
+.seal{transform-box:fill-box;transform-origin:center;transform:rotate(-12deg);transition:transform .7s var(--spring) .7s,opacity .2s .7s}
+.stats.is-wait .ring,.stats.is-wait .tick{stroke-dashoffset:1.02}
+.stats.is-wait .seal{transform:scale(2.4) rotate(30deg);opacity:0}
+.say{animation:say 3.6s ease-in-out infinite alternate}.say--b{animation-delay:-1.8s}
+@keyframes say{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.cta__box{border:0;background:linear-gradient(150deg,#8A3149,#5A2036)}
+.cta .lead{color:#F3DCE2}
+.cta .btn--primary{background:var(--saffron-light);color:var(--paper-ink)}
+.thread{position:fixed;left:0;top:0;right:0;height:4px;z-index:95;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--anor),var(--saffron));pointer-events:none}
+@media (max-width:900px){.hero{padding-bottom:150px}.sky{height:240px}.moon{width:min(96%,400px)}.fly--hero{top:auto;bottom:90px;left:-40%;width:180%}}
+@media (max-width:880px){.fly--gifts,.fly--rcp{display:none}}
+@media (prefers-reduced-motion:reduce){.lit,.hand,.say,.gcard__media::before{animation:none!important}}
+
+/* v12: настоящие экраны приложения в «пути подарка» */
+.clip{position:relative;width:min(340px,calc((100vh - 170px)*9/16));aspect-ratio:9/16;overflow:hidden;border-radius:32px;background:#1F6FC0;box-shadow:0 0 0 6px var(--ink),0 0 0 8px var(--saffron),0 40px 70px -20px rgba(0,0,0,.7)}
+.clip .scr{position:absolute;inset:0;width:100%;height:100%;padding:0;object-fit:cover;display:block;transform:none}
+.niche{height:auto;width:min(480px,112%)}
+.journey[data-step="5"]{--n:#6B2439}
+@media (min-width:881px){.steps{gap:8px}.step{padding:12px 18px;row-gap:3px}.step p{font-size:.92rem;line-height:1.45}.step h3{font-size:clamp(1rem,1.3vw,1.15rem)}}
+@media (max-width:880px){.step__phone .clip{width:min(280px,78vw)}.step__phone{margin:8px 0 16px}}
+
+/* v13: один телефон: пропорции iPhone Pro (71,9 × 150 мм), экран приложения без камеры и рамки из ролика */
+.clip{--w:min(300px,calc((100vh - 170px)*.4793));width:var(--w);aspect-ratio:71.9/150;overflow:visible;padding:0;border-radius:calc(var(--w)*.178);background:linear-gradient(100deg,#8d8a95 0,#4b4853 5%,#34313c 50%,#4b4853 95%,#9a97a3 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 40px 70px -20px rgba(0,0,0,.75)}
+.clip::before{content:"";position:absolute;inset:calc(var(--w)*.0115);border-radius:calc(var(--w)*.167);background:#000}
+.clip::after{content:"";position:absolute;z-index:-1;left:calc(var(--w)*-.0105);right:calc(var(--w)*-.0105);top:0;bottom:0;--b:#5b5864;background:linear-gradient(var(--b),var(--b)) 0 18%/2.4% 4.6% no-repeat,linear-gradient(var(--b),var(--b)) 0 26.5%/2.4% 8.6% no-repeat,linear-gradient(var(--b),var(--b)) 0 38%/2.4% 8.6% no-repeat,linear-gradient(var(--b),var(--b)) 100% 33%/2.4% 13% no-repeat,linear-gradient(var(--b),var(--b)) 100% 66%/2.4% 8% no-repeat}
+.clip .scr{inset:auto;left:3.1%;top:1.55%;width:93.8%;height:96.9%;border-radius:calc(var(--w)*.15);object-fit:fill;background:#000;clip-path:inset(0 round calc(var(--w)*.15))}
+@media (max-width:880px){.step__phone .clip{--w:min(262px,70vw);width:var(--w)}}
+.ikat-text{padding-block:.12em .26em;margin-block:-.12em -.26em}.hero__title .w,.hero__title .word{padding-bottom:.26em;margin-bottom:-.26em}
+
+/* v14: страница партнёра как история: сцена, калькулятор, кабинет, заявка */
+.hero--biz .hero__title{font-size:clamp(2.2rem,5.2vw,4.4rem)}
+.hero--biz .hero__stage{height:clamp(380px,44vw,560px)}
+.l-lap{left:2%;right:-6%;top:22%}
+.lap{filter:none;rotate:-3deg}
+.lap__s{padding:9px 9px 11px;border-radius:16px 16px 4px 4px;background:#0B0813;box-shadow:0 0 0 1.5px #5b5864,0 40px 70px -24px rgba(0,0,0,.8)}
+.lap__s img{display:block;width:100%;height:auto;border-radius:8px}
+.lap>i{display:block;height:15px;margin-inline:-7%;border-radius:3px 3px 16px 16px;background:linear-gradient(#a9a5b4,#5b5864)}
+.l-pay2{left:-4%;top:9%}
+.note{display:flex;gap:12px;align-items:center;padding:14px 20px 14px 14px;border-radius:20px;background:var(--paper);color:var(--paper-ink);box-shadow:0 26px 50px -18px rgba(0,0,0,.7);rotate:-5deg}
+.note>span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#2E7D5E;color:#fff}.note svg{width:24px}
+.note b{display:block;font:800 1.15rem/1.2 var(--f-display);white-space:nowrap}.note small{color:var(--paper-muted);font-size:.85rem}
+.l-box2{right:-2%;bottom:0;font-size:0}.l-box2 .giftbox{font-size:15px}
+.how{position:relative;background:#2A4B60;color:var(--text)}
+.how__pin{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--nav-h) + 12px) 28px;overflow:clip}
+.how__pin>.wrap{width:100%}
+.how h2{text-align:center;margin-bottom:8px}
+#scene{display:block;overflow:visible;width:100%;max-height:56vh;font-family:var(--f-display);font-weight:800}
+.caps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.caps li{padding-top:14px;transition:opacity .4s}
+.caps i{display:block;height:4px;border-radius:4px;margin-bottom:14px;background:linear-gradient(90deg,var(--saffron) calc(var(--f,1)*100%),rgba(255,255,255,.2) 0)}
+.caps b{display:block;font:700 1.08rem/1.25 var(--f-display)}.caps p{margin-top:6px;color:#D6E6EE;font-size:.98rem;line-height:1.45}
+.how.live .caps li{opacity:.5}.how.live .caps li.on{opacity:1}
+.money{background:var(--saffron);color:var(--paper-ink);padding-block:clamp(64px,9vw,120px)}
+.money__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.money__l{display:grid;gap:30px}
+.rng{display:grid;gap:14px}.rng>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:1.05rem}
+.rng output{font:800 2rem/1 var(--f-display)}
+.rng input{width:100%;height:44px;margin:0;accent-color:#97364A;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{appearance:none;border:2px solid var(--paper-ink);background:none;color:var(--paper-ink);min-height:46px;padding:0 16px;border-radius:99px;font:600 1rem var(--f-body);cursor:pointer;transition:background-color .25s,color .25s}
+.chips button[aria-checked=true]{background:var(--paper-ink);color:var(--saffron-light)}
+.money__r{position:relative;border-radius:32px;background:#6B2439;color:var(--text);padding:clamp(22px,3vw,38px);overflow:hidden}
+.stacks{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1vw,12px);height:170px;margin-bottom:22px}
+.stacks div{flex:1;max-width:62px;display:flex;flex-direction:column-reverse}
+.stacks i{display:block;height:20px;margin-top:-6px;border-radius:50%/9px;background:linear-gradient(90deg,#B88F55,#EBD3A8 45%,#B88F55);box-shadow:inset 0 -4px 0 rgba(90,55,15,.45),inset 0 2px 0 rgba(255,255,255,.4);opacity:0;transform:translateY(-70px);transition:transform .5s var(--spring),opacity .2s}
+.stacks i.on{opacity:1;transform:none}
+.sum{font:800 clamp(1.8rem,4.4vw,3.5rem)/1.1 var(--f-display);letter-spacing:-.03em;color:#EBD3A8;white-space:nowrap;font-variant-numeric:tabular-nums}.sum small{font-size:.4em}
+.fee{margin-top:8px;color:#F0D3DA}.fee b{color:#fff}
+.week{grid-column:1/-1;position:relative}
+.week h3{margin-bottom:16px}
+.week ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.week li{padding:18px 22px;background:rgba(26,20,48,.1)}.week li:first-child{border-radius:20px 0 0 20px}.week li:last-child{border-radius:0 20px 20px 0;background:#2E7D5E;color:#fff}
+.week li b{display:block;font:700 1.05rem/1.3 var(--f-display)}
+.coin{position:absolute;bottom:-11px;left:2%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#EBD3A8 38%,#B88F55 42%,#B88F55 52%,#F6E6C8 56%);box-shadow:0 3px 8px rgba(60,35,5,.4);animation:coin 5s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes coin{0%,8%{left:2%;rotate:0deg}40%,48%{left:49%;rotate:360deg}85%,100%{left:calc(98% - 26px);rotate:720deg}}
+.cab{padding-block:clamp(64px,9vw,120px)}
+.cab__h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:26px}.cab__h p{color:var(--muted)}
+.ctabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.ctabs button{position:relative;overflow:hidden;flex:1 0 auto;appearance:none;border:0;border-radius:14px;min-height:50px;padding:0 20px;background:var(--ink-2);color:var(--muted);font:600 1rem var(--f-body);cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--paper);color:var(--paper-ink)}
+.ctabs i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#C24A60;transform:scaleX(0);transform-origin:0 0}
+.ctabs.auto [aria-selected=true] i{animation:tabrun 6.5s linear forwards}@keyframes tabrun{to{transform:scaleX(1)}}
+.cab__w{border-radius:22px;overflow:hidden;background:#231C38;box-shadow:0 40px 80px -30px #000}
+.cab__bar{display:flex;gap:7px;padding:13px 18px}.cab__bar i{width:11px;height:11px;border-radius:50%;background:#4a4068}
+.cab__st{position:relative;aspect-ratio:1470/780;overflow:hidden;background:#0a0a0a}
+.cab__st img{position:absolute;left:0;top:0;width:1470px;max-width:none;height:auto;transform-origin:0 0;opacity:0;transition:opacity .45s}
+.cab__st img.go{transition:opacity .45s,transform 1.5s cubic-bezier(.6,0,.2,1)}
+.cab__st img.on,.kass.on{opacity:1}
+.kass{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s;background:linear-gradient(160deg,#6B2439,#2A1730)}.kass.on{pointer-events:auto}
+.kass__p{width:min(280px,78%);display:grid;gap:12px;padding:18px;border-radius:30px;background:#0d0d0d;box-shadow:0 0 0 6px #000,0 0 0 8px #5b5864,0 30px 60px -20px #000;text-align:center}
+.kass__t{display:flex;justify-content:space-between;align-items:center}.kass__t span{padding:4px 10px;border-radius:99px;background:#14331f;color:#86efac;font-size:.82rem}
+.kass__v{position:relative;aspect-ratio:1.25;border-radius:18px;background:#1c1c1f;display:grid;place-items:center;overflow:hidden}
+.kass__v .qr{width:52%;transition:scale .5s var(--spring),opacity .3s}
+.ksc{position:absolute;left:14%;right:14%;top:12%;height:4px;border-radius:4px;background:#F0765F;box-shadow:0 0 18px 4px rgba(240,118,95,.6);opacity:0}
+.kass__v.scan .ksc{opacity:1;animation:ksc 1.1s ease-in-out}@keyframes ksc{50%{top:86%}}
+.kok{position:absolute;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#2E7D5E;color:#fff;scale:0;transition:scale .5s var(--spring)}.kok svg{width:54px}
+.kass__v.done .kok{scale:1}.kass__v.done .qr{opacity:.25}.kass__v.bad .kok{background:#97364A;rotate:0deg}
+#kmsg{min-height:3em;font-weight:600;line-height:1.5}.kass .btn{justify-content:center;width:100%}
+.cab__c{display:grid;margin-top:20px}.cab__c p{grid-area:1/1;opacity:0;translate:0 10px;transition:.45s;font:700 clamp(1.05rem,2vw,1.5rem)/1.35 var(--f-display)}.cab__c p.on{opacity:1;translate:0}
+.mqa{margin-top:28px}.mqa details{border-top:1px solid var(--line)}.mqa details:last-child{border-bottom:1px solid var(--line)}
+.mqa summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:1.08rem;list-style:none}.mqa summary::-webkit-details-marker{display:none}.mqa summary::after{content:"+";font:500 1.6rem/1 var(--f-body);transition:rotate .3s}.mqa [open] summary::after{rotate:45deg}
+.mqa p{padding-bottom:18px;color:var(--muted)}.apply__ask{margin-top:24px;display:inline-block}
+@media (max-width:900px){.hero--biz .hero__stage{height:400px;max-width:560px}.l-lap{left:3%;right:1%;top:26%}.l-pay2{left:0;top:6%}}
+@media (max-width:880px){
+  .money__g{grid-template-columns:minmax(0,1fr)}
+  .how.live .caps{grid-template-columns:minmax(0,1fr);gap:0}.how.live .caps li{grid-area:1/1;opacity:0}.how.live .caps li.on{opacity:1}
+  .how:not(.live) .caps{grid-template-columns:minmax(0,1fr)}
+  .caps b{font-size:1.35rem}.caps p{font-size:1.05rem}
+  .how__s{margin-inline:-16px}.how.live #scene{height:46vh;height:46svh}.how.live .caps{min-height:8.5em}
+}
+@media (max-width:600px){.week ol{grid-template-columns:minmax(0,1fr)}.week li:first-child{border-radius:20px 20px 0 0}.week li:last-child{border-radius:0 0 20px 20px}.week .coin{display:none}.cab__st{aspect-ratio:4/4.4}.kass__p{gap:8px;padding:14px;width:min(250px,74%)}.kass__v{aspect-ratio:1.5}#kmsg{min-height:2.8em;font-size:.92rem;line-height:1.4}.ctabs button{padding:0 16px;flex:none}.stacks{height:140px}}
+@media (prefers-reduced-motion:reduce){.coin,.ctabs i{animation:none!important}.coin{left:calc(98% - 26px)}.cab__st img,.stacks i{transition:none!important}}
+/* v15: сертификаты разных магазинов вместо бегущей строки */
+.bands.tks{overflow:hidden;padding-block:clamp(36px,5vw,64px) clamp(56px,7vw,96px)}
+.tks__h{padding-inline:16px;text-align:center;font:700 clamp(1.15rem,2.3vw,1.8rem)/1.25 var(--f-display);margin-bottom:clamp(26px,3.4vw,44px);text-wrap:balance}
+.band--tk{rotate:-2deg;margin-inline:-3%}
+.band--tk .band__group{gap:18px;padding-right:18px}
+.tk{position:relative;flex:none;display:flex;align-items:center;gap:20px;width:330px;height:138px;padding:0 24px 0 26px;border-radius:20px;background:var(--c);color:var(--k);-webkit-mask:radial-gradient(circle 13px at 96px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 13px at 96px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 13px at 96px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 13px at 96px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;transition:transform .5s var(--spring)}
+.tk::before{content:"";position:absolute;left:95px;top:20px;bottom:20px;border-left:2px dashed currentColor;opacity:.35}
+.tk:nth-child(even){transform:translateY(12px) rotate(1.5deg)}.tk:nth-child(odd){transform:translateY(-8px) rotate(-1deg)}
+.tk:hover{transform:translateY(-14px) rotate(0) scale(1.05)}
+.tk svg{width:46px;flex:none;margin-right:16px}
+.tk b{display:block;font:600 1rem/1.25 var(--f-body);opacity:.92}.tk div>span{display:block;margin-top:5px;font:800 1.45rem/1.1 var(--f-display);white-space:nowrap}.tk div>span>span{font-size:.6em}
+.band--tk .band__group .tk{will-change:auto}
+@media (max-width:600px){.tk{width:280px;height:118px;gap:12px}.tk div>span{font-size:1.2rem}}
+@media (max-width:600px){.tk svg{margin-right:24px}}
+/* v16: живой кабинет вместо увеличенных снимков */
+.desk{--gc:#C24A60;--co:#F0765F;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(300px,.72fr);border-radius:26px;overflow:hidden;background:#0c0c0d;box-shadow:0 40px 90px -30px #000,0 0 0 1px #2a2a2e;color:#f4f4f5}
+.desk__nav{display:grid;align-content:start;gap:6px;padding:20px 12px;border-right:1px solid #242427}
+.desk__logo{display:flex;align-items:center;gap:10px;padding:0 10px 18px;font:800 1.2rem/1 var(--f-display)}
+.desk__nav button{appearance:none;border:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;background:none;color:#a5a5ad;font:600 1rem var(--f-body);cursor:pointer;text-align:left}
+.desk__nav button:hover{color:#fff}.desk__nav button[aria-selected=true]{background:#1f1f22;color:#fff}.desk__nav [aria-selected=true] svg{color:var(--co)}
+.desk__nav svg{width:21px;flex:none}.desk__nav em{margin-left:auto;font-style:normal;color:#86efac;scale:0;transition:scale .4s var(--spring)}.desk__nav .ok em{scale:1}
+.desk__m{display:grid;grid-template-rows:1fr auto;gap:22px;padding:clamp(20px,3vw,38px);min-height:470px}
+.pane{grid-area:1/1;opacity:0;visibility:hidden;translate:0 14px;transition:opacity .4s,translate .5s var(--ease),visibility 0s .4s}.pane.on{opacity:1;visibility:visible;translate:0;transition-delay:0s}
+.pane h3{font-size:1.45rem;margin-bottom:24px}
+.fld{margin-bottom:22px}.fld>span{display:block;margin-bottom:10px;color:#a5a5ad}
+.dch,.dcol{display:flex;flex-wrap:wrap;gap:8px}
+.dch button{appearance:none;min-height:46px;padding:0 15px;border-radius:12px;border:1px solid #38383d;background:#161618;color:#f4f4f5;font:600 1rem var(--f-body);cursor:pointer}.dch [aria-checked=true]{background:#f4f4f5;color:#111}
+.dcol button{appearance:none;width:46px;height:46px;border-radius:50%;border:4px solid #0c0c0d;cursor:pointer}.dcol [aria-checked=true]{box-shadow:0 0 0 2px #f4f4f5}
+.stt{display:inline-block;padding:7px 14px;border-radius:99px;background:#29292d;color:#d4d4d8;font-weight:600;transition:background-color .3s}.stt.s1{background:#10305a;color:#93c5fd}.stt.s2{background:#14331f;color:#86efac}
+.desk__go{grid-row:2;justify-self:start;min-height:54px}.desk__go:disabled{opacity:.6;cursor:default}.desk__go:not(:disabled){animation:gop 2.4s ease-in-out infinite}@keyframes gop{0%,60%{box-shadow:0 0 0 0 rgba(221,180,119,.55)}100%{box-shadow:0 0 0 16px rgba(221,180,119,0)}}
+.fun{list-style:none;margin:0;padding:0;display:grid;gap:20px}.fun li{font-weight:600;color:#8b8b93;transition:color .3s}.fun i{display:block;height:12px;margin-top:9px;border-radius:9px;background:linear-gradient(var(--co),var(--co)) 0/0% 100% no-repeat #1f1f22;transition:background-size .75s var(--ease)}.fun .on{color:#fff}.fun .on i{background-size:100% 100%}
+.bal{font:800 clamp(2rem,4vw,3.3rem)/1 var(--f-display);letter-spacing:-.03em;white-space:nowrap}.bal small{font-size:.4em}
+.bill{margin:22px 0 26px;color:#c9c9cf}.bill div{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #242427}.bill dd{margin:0;font-weight:600}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.days li{padding:12px 0;text-align:center;border-radius:9px;background:#1a1a1d;color:#8b8b93;font-weight:600;font-size:.95rem;transition:.3s}.days .on{background:#3a2622;color:#ffb3a3}.days .pay.on{background:#2E7D5E;color:#fff;scale:1.12}
+.log{list-style:none;margin:0;padding:0}.log li{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;background:#161618}.log .emp{color:#c9c9cf;line-height:1.5}.log li[hidden]{display:none}.log .new{animation:rowin .6s var(--spring)}@keyframes rowin{from{opacity:0;transform:translateY(-20px)}}
+.desk__ph{display:grid;place-items:center;padding:28px;background:linear-gradient(160deg,#6B2439,#2A1730)}
+.mob{position:relative;width:min(252px,100%);aspect-ratio:71.9/138;border-radius:40px;background:#EDE7F4;color:var(--paper-ink);box-shadow:0 0 0 7px #000,0 0 0 9px #6b6875,0 34px 60px -20px #000;overflow:hidden}
+.mv{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:26px 16px 18px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.mob[data-v="0"] .mv0,.mob[data-v="1"] .mv1,.mob[data-v="2"] .mv2,.mob[data-v="3"] .mv3{opacity:1;visibility:visible}
+.mv>p:first-child{font-weight:700;text-align:center;margin-bottom:4px}
+.gc{display:grid;align-content:space-between;height:112px;padding:14px 16px;border-radius:18px;background:var(--gc);color:#fff;transition:background-color .4s}.gc small{font-size:.88rem;font-weight:600}.gc b{font:800 1.3rem/1 var(--f-display);white-space:nowrap}.gc b span+span{font-size:.6em}
+.mv0 .gc{opacity:.4;scale:.9;filter:none;transition:.6s var(--spring)}.live .mv0 .gc{opacity:1;scale:1;box-shadow:0 0 0 4px #fff,0 16px 30px -10px rgba(40,10,25,.6)}.sk{height:84px;border-radius:18px;background:#DCD2E9}
+.mv1{background:#CFE0EC}.msg{max-width:88%;align-self:flex-end;padding:10px 14px;border-radius:16px 16px 4px 16px;background:#DDF6C8;font-size:.95rem;opacity:0;transform:translateY(24px) scale(.9);transition:.5s var(--spring)}.m2{padding:6px;width:88%}.m2 .gc{height:98px;border-radius:12px}.m3{align-self:flex-start;background:#fff;border-radius:16px 16px 16px 4px}
+.a1 .m1,.a2 .m2,.a3 .m3{opacity:1;transform:none}
+.mv2{background:linear-gradient(170deg,#8DB3C8,#463A6B)}.push{display:flex;gap:11px;align-items:center;padding:12px;margin-top:22px;border-radius:20px;background:rgba(255,255,255,.95);opacity:0;transform:translateY(-90px);transition:.6s var(--spring)}.paid .push{opacity:1;transform:none}.push>span{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#2E7D5E;color:#fff}.push svg{width:22px}.push b{display:block;font-size:.95rem}.push small{font-size:.9rem;white-space:nowrap}
+.mv3{background:#0d0d0d;color:#fff;text-align:center;gap:14px}.mv3 .kass__v{aspect-ratio:1}.mv3 .qr{width:66%}.mv3 #kmsg{flex:1;min-height:0;font-size:.95rem}.mv3 .btn{width:100%;justify-content:center;padding-inline:10px;white-space:normal;font-size:.95rem}
+@media (max-width:1040px){.desk{grid-template-columns:minmax(0,1fr) 290px}.desk__nav{grid-column:1/-1;display:flex;border-right:0;border-bottom:1px solid #242427;padding:10px}.desk__logo{display:none}.desk__nav button{flex:1;justify-content:center;padding:0 8px;gap:8px}.desk__nav em{margin-left:0;display:none}.desk__nav .ok em{display:inline}}
+@media (max-width:720px){.desk{grid-template-columns:minmax(0,1fr)}.desk__nav{gap:2px;padding:8px}.desk__nav button{flex-direction:column;gap:3px;font-size:.82rem;min-height:58px;position:relative;padding:0 2px}.desk__nav em{position:absolute;right:8px;top:4px;font-size:.8rem}.desk__m{min-height:0;gap:18px}.pane h3{margin-bottom:16px}.fun{gap:13px}.desk__go{justify-self:stretch;justify-content:center}.desk__ph{padding:24px 16px}.mob{width:226px;aspect-ratio:71.9/122}.mv3 .kass__v{aspect-ratio:1.25}.mv3 .qr{width:54%}}
+@media (prefers-reduced-motion:reduce){.desk__go{animation:none!important}}
+.m2 .gc{padding:12px}.m2 .gc b{font-size:1.1rem}@media (max-width:720px){.desk:has(.mob[data-v="3"]) .desk__m{order:2}}
+
+/* v17: главная для покупателя */
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero .facts{max-width:640px}.hero .facts b{white-space:normal}
+.l-mob{left:50%;top:50%;translate:-50% -50%;width:270px}.l-mob .mob{width:270px;rotate:4deg}
+.hero__stage .l-box{left:-2%;bottom:-2%}
+.m0{align-self:flex-start;background:#fff;border-radius:16px 16px 16px 4px}.a0 .m0{opacity:1;transform:none}
+.opn{display:block;margin-top:6px;padding:9px;border-radius:11px;text-align:center;font-weight:700;background:#2E7D5E;color:#fff;font-size:.95rem}
+.a3 .opn{animation:tap .5s}@keyframes tap{50%{scale:.92}}
+.gc{--gc:#8A5A2B}.mob .gc{background:var(--gc)}
+.how--b{background:#35264F}.how--b .caps p{color:#E4DAF0}
+#clock text,#scene text{font-family:var(--f-display);font-weight:800}
+.try{background:var(--saffron);color:var(--paper-ink);padding-block:clamp(64px,9vw,120px)}
+.try__g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.try h2{margin-bottom:32px}.try .fld{margin-bottom:26px}.try .fld>span{color:#3B2D1A;font-weight:600}
+.shops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shops button{appearance:none;display:grid;gap:10px;justify-items:start;padding:16px;border-radius:18px;border:2px solid transparent;background:rgba(26,20,48,.1);color:var(--paper-ink);font:600 1rem/1.2 var(--f-body);text-align:left;cursor:pointer;transition:background-color .25s,color .25s,translate .3s}
+.shops svg{width:34px}.shops button:hover{translate:0 -4px}.shops [aria-checked=true]{background:var(--paper-ink);color:#fff}
+.try__r{position:relative;display:grid;justify-items:center;gap:26px;padding:34px 20px;border-radius:34px;background:linear-gradient(160deg,#6B2439,#2A1730)}
+.try__r .btn{min-width:240px;justify-content:center}
+.try .mob{width:266px}.try .msg{opacity:1;transform:none}.try .mob:not(.a3) .m3{opacity:0;transform:translateY(24px)}
+.try .mob.pre .m1,.try .mob.pre .m2{opacity:.55;scale:.94}
+.try .mob.pop .m2{animation:tap .4s}
+.mvo{background:linear-gradient(#463A6B,#97364A)!important;color:#fff;align-items:center;justify-content:flex-start}.mvo .giftbox{font-size:17px;margin-top:auto;margin-bottom:26px}
+.giftbox__inside .gc--in{height:96px;width:176px;margin-left:calc(2.7em - 88px);text-align:left;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.app6{padding-block:clamp(64px,9vw,120px)}
+.app6__g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(28px,6vw,96px);align-items:center}
+.ste{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px}
+.ste button{appearance:none;border:0;background:none;width:100%;min-height:58px;padding:12px 0 16px;position:relative;text-align:left;color:#9d92b5;cursor:pointer}.ste b{font:700 clamp(1.05rem,1.7vw,1.35rem)/1.25 var(--f-display);transition:color .3s}
+.ste i{position:absolute;left:0;right:0;bottom:4px;height:4px;border-radius:4px;overflow:hidden;background:var(--ink-3)}
+.ste i::before{content:"";position:absolute;inset:0;border-radius:4px;background:var(--saffron);transform:scaleX(var(--f,0));transform-origin:0 0;transition:transform .5s var(--ease)}.ste [aria-pressed=true] i::before{transition:none;will-change:transform}
+.ste button:hover,.ste [aria-pressed=true]{color:#fff}
+.app6__p{display:grid;place-items:center}
+.app6 .clip{--w:min(300px,calc((100vh - 130px)*.4793),76vw)}
+.app6 .clip .scr{transition:opacity .4s}
+.fq{padding-block:0 clamp(56px,8vw,100px)}.fq__g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,5vw,80px)}.fq .mqa{margin-top:0}
+@media (max-width:900px){.hero .hero__stage{height:560px}.hero__stage .l-box{bottom:4%}}
+@media (max-width:880px){.try__g,.app6__g,.fq__g{grid-template-columns:minmax(0,1fr)}.app6__p{order:-1}.app6__g>div:first-child{display:contents}.app6 h2{order:-2}.ste{margin-top:0}.ste button{min-height:52px}}
+@media (max-width:560px){.shops{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shops button{padding:12px 14px;gap:6px}.hero .facts{grid-template-columns:minmax(0,1fr)}.hero .facts li{flex-direction:row;align-items:center}.hero .facts li+li{border-left:0;border-top:1px solid var(--line)}}
+.how h2,.how .caps{position:relative;z-index:1}.how--b #scene{max-height:52vh}
+#ctime.d{font-size:23px}
+.gc--in b{font-size:1.08rem}.mvo .giftbox.is-open .giftbox__lid{transform:translate(1.2em,-7.4em) rotate(-14deg)}
+
+/* вопросы: открыт только один, раскрывается плавно */
+.mqa{interpolate-size:allow-keywords}.mqa details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.22,1,.36,1),content-visibility .4s allow-discrete}.mqa details[open]::details-content{height:auto}
+@media (prefers-reduced-motion:reduce){.mqa details::details-content{transition:none}}
+
+/* обложка подарка в чате: гранат, лента-икат, без названия магазина */
+.gf{position:relative;overflow:hidden;aspect-ratio:1.6;border-radius:12px;padding:11px 11px;display:flex;flex-direction:column;align-items:flex-start;color:#F5F0FA;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(20,4,12,.4)),var(--gc,#7D2C44);transition:background-color .4s}
+.gf>i{position:absolute;background:var(--anor) var(--ikat-rich) 0 0/16px auto}.gf>i:first-child{top:0;bottom:0;right:6%;width:8%}.gf>i:nth-child(2){left:0;right:0;bottom:13%;height:13%}
+.gf>.bow{left:auto;right:10%;top:auto;bottom:19.5%;font-size:10px;transform:translateY(-1.4em)}
+.gf__l{display:flex;align-items:center;gap:9px;font:800 .95rem/1 var(--f-display);letter-spacing:-.03em}.gf__l .logo__mark{width:11px;height:11px;border-radius:3px;margin-left:4px;background-size:14px auto;box-shadow:0 0 0 1.5px #541C31,0 0 0 2.5px var(--saffron)}
+.gf small{margin-top:12px;font-size:.7rem;line-height:1.2;opacity:.95;white-space:nowrap}.gf b{margin-top:4px;font:800 1.14rem/1 var(--f-display);letter-spacing:-.03em;color:#EBD3A8;white-space:nowrap}.gf b span span,.gf b>span:last-child{font-size:.55em;letter-spacing:0}
+#hm .gf,.desk .gf{--gc:#7D2C44}
+@media (max-width:720px){.desk .gf{padding:9px}.desk .gf small{font-size:.62rem;margin-top:8px}.desk .gf b{font-size:.92rem}.desk .gf .bow{font-size:8px}}
+
+/* шапка-остров: наверху раскрыта, при прокрутке сжимается в капсулу */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+.nav__in{view-transition-name:isl}
+.thread{display:none}
+.nav,.nav.is-scrolled{padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 0;pointer-events:none;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}.nav.is-hidden{transform:none}
+.nav .nav__in{position:relative;display:block;max-width:none;width:min(1180px,100%);height:64px;margin:0 auto;padding:0;overflow:hidden;border-radius:32px;pointer-events:auto;background:#07050D;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -16px rgba(0,0,0,.7)}
+.nav.is-ready .nav__in{transition:width .62s cubic-bezier(.3,1.32,.4,1),height .62s cubic-bezier(.3,1.32,.4,1),border-radius .5s}
+.isl__f{position:absolute;left:50%;top:0;translate:-50% 0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:34px;width:max-content;max-width:calc(100vw - 20px);padding:0 10px 0 22px;transition:opacity .28s .14s,scale .5s var(--ease)}
+.isl__c{position:absolute;left:50%;top:0;translate:-50% 0;height:52px;display:flex;align-items:center;gap:8px;width:max-content;padding:0 7px 0 6px;opacity:0;scale:.8;visibility:hidden;transition:opacity .2s,scale .5s var(--ease),visibility 0s .3s}
+.nav.is-small .isl__f{opacity:0;scale:.86;visibility:hidden;transition:opacity .16s,scale .4s,visibility 0s .2s}
+.nav.is-small .isl__c{opacity:1;scale:1;visibility:visible;transition:opacity .28s .16s,scale .5s var(--ease)}
+.isl__b{appearance:none;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;gap:15px;height:52px;padding:0 6px 0 14px;font:600 1rem/1 var(--f-body);white-space:nowrap;border-radius:26px}
+.isl__b .logo__mark{width:16px;height:16px;border-radius:4px;box-shadow:0 0 0 2.5px #07050D,0 0 0 4px var(--saffron)}
+.isl__r{width:24px;height:24px;rotate:-90deg}.isl__r circle{fill:none;stroke-width:4;stroke:#2c2540}.isl__r circle+circle{stroke:var(--saffron);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));stroke-linecap:butt}
+.isl__go{position:relative;width:38px;height:38px;flex:none;overflow:hidden;border-radius:19px;background:var(--anor);color:#fff;transition:width .62s cubic-bezier(.3,1.32,.4,1)}.isl__go svg{position:absolute;right:9.5px;top:9.5px;width:19px}
+.isl__gl{position:absolute;right:36px;top:0;padding-left:17px;font:600 .95rem/38px var(--f-body);white-space:nowrap;opacity:0;translate:14px 0;transition:opacity .2s,translate .5s var(--ease)}.isl__go.is-on .isl__gl{opacity:1;translate:0 0;transition:opacity .3s .1s,translate .5s var(--ease)}
+.isl__go--biz{background:var(--saffron);color:var(--paper-ink)}
+/* язык: одна кнопка, показывает, на какой язык переключит */
+.lang{position:relative;display:grid;align-items:center;height:44px;padding:0;border:0;border-radius:22px;background:#1d1829;overflow:hidden;transition:background-color .3s}.lang:hover{background:#2c2540}
+.lang__g{position:absolute;left:13px;width:20px;color:var(--saffron);pointer-events:none;transition:rotate .7s cubic-bezier(.3,1.32,.4,1)}.lang:has([data-lang=uz][aria-pressed=true]) .lang__g{rotate:180deg}
+.lang button{grid-area:1/1;height:44px;padding:0 17px 0 42px;border-radius:22px;color:#fff;font:600 .95rem/1 var(--f-body);letter-spacing:0;text-align:left;transition:translate .5s cubic-bezier(.3,1.32,.4,1),opacity .3s,visibility 0s}.lang button i{display:none;font-style:normal}.lang button b{font-weight:600}
+.lang button[aria-pressed=true]{background:none;color:#fff;translate:0 -100%;opacity:0;visibility:hidden;transition:translate .5s cubic-bezier(.3,1.32,.4,1),opacity .3s,visibility 0s .5s}.lang button[aria-pressed=false]{translate:0 0}
+@media (max-width:719px){.lang button{padding:0 14px 0 38px}.lang__g{left:11px}.lang button b{display:none}.lang button i{display:block}}
+@media (max-width:719px){:root{--nav-h:78px}.isl__f{width:calc(100vw - 20px);gap:8px;padding:0 10px 0 18px}}
+@media (max-width:339px){.isl__f .logo span+span{display:none}}
+@media (prefers-reduced-motion:reduce){.nav.is-ready .nav__in,.isl__f,.isl__c,.isl__go,.isl__gl,.lang *{transition:none!important}@view-transition{navigation:none}}
+.isl__b{font-size:1.06rem}.isl__t{display:inline-block}
+/* отсчёт до праздника */
+.nav__left{display:flex;align-items:center;gap:16px}.isl__f{gap:26px}
+.hol{display:flex;align-items:center;gap:.36em;height:36px;padding:0 14px;border-radius:18px;background:rgba(221,180,119,.15);color:#F3EEF8;font:500 .88rem/1 var(--f-body);white-space:nowrap;text-decoration:none;transition:background-color .3s}.hol[hidden]{display:none}.hol:hover{background:rgba(221,180,119,.28)}.hol b{color:var(--saffron);font-weight:600}
+@media (max-width:719px){:root:has(.hol:not([hidden])){--nav-h:122px}.isl__f:has(.hol:not([hidden])){height:108px;padding-bottom:44px;gap:8px}.hol{position:absolute;left:10px;right:10px;bottom:10px;height:36px;justify-content:center}}
+.nav__links a{white-space:nowrap}
+@media (min-width:1260px) and (max-width:1399px){.nav__links{gap:18px}.lang button{padding:0 14px 0 38px}.lang__g{left:11px}.lang button b{display:none}.lang button i{display:block}}
 </style>
 </head>
 <body>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
+<div class="thread" aria-hidden="true"></div>
 <header class="nav" id="nav">
-  <div class="wrap nav__in">
+  <div class="nav__in"><div class="isl__f">
     <div class="nav__left">
-      <a class="logo" href="#top" aria-label="Tuhfa"><span class="logo__mark"></span><span>tuhfa</span></a>
-      <nav class="aud" aria-label="Для кого">
-        <a class="aud__item" href="#top" aria-current="page"><span data-i18n="aud.buyers">Покупателям</span></a>
-        <a class="aud__item aud__item--biz" href="partners.html"><span class="aud__dot" aria-hidden="true"></span><span data-i18n="nav.partners">Партнёрам</span></a>
-      </nav>
+      <a class="logo" href="#top" aria-label="Tuhfa"><span class="logo__mark"></span><span>tuhfa</span></a><a class="hol" href="#try" hidden><span></span><b></b></a>
     </div>
-    <nav class="nav__links" aria-label="Разделы">
-      <a href="#gifts" data-i18n="nav.gifts">Подарки</a>
-      <a href="#journey" data-i18n="nav.how">Как это работает</a>
-      <a href="#redeem" data-i18n="nav.redeem">Погашение</a>
-      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
-    </nav>
+    <nav class="nav__links" aria-label="Разделы"><a href="#story" data-i18n="kn.1">Успеть за минуту</a><a href="#try" data-i18n="kn.2">Соберите подарок</a><a href="#app" data-i18n="kn.3">6 лёгких шагов</a><a href="#faq" data-i18n="kn.4">Честные ответы</a></nav>
     <div class="nav__right">
-      <div class="lang" role="group" aria-label="Язык / Til">
-        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+      <div class="lang" role="group" aria-label="Язык / Til"><svg class="lang__g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true"><b>Русский</b><i>RU</i></button>
+        <button type="button" data-lang="uz" lang="uz" aria-label="Özbekça" aria-pressed="false"><b>Özbekça</b><i>UZ</i></button>
       </div>
-      <a class="btn btn--primary btn--sm" data-bot href="https://t.me/" target="_blank" rel="noopener"><span data-i18n="nav.cta">Открыть бота</span></a>
+      <a class="btn btn--primary btn--sm" data-bot href="https://t.me/tuhfaqluz_bot" target="_blank" rel="noopener"><span data-i18n="nav.cta">Открыть бота</span></a>
     </div>
+    </div><div class="isl__c"><button type="button" class="isl__b" aria-expanded="false" aria-label="Меню"><span class="logo__mark"></span><span class="isl__t">tuhfa</span><svg class="isl__r" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="1"/></svg></button><a class="isl__go" data-bot href="https://t.me/tuhfaqluz_bot" target="_blank" rel="noopener"><span class="isl__gl" data-i18n="nav.cta">Открыть бота</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </header>
 
 <main>
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero__bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+    <div class="hero__bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span><svg class="sky sky--far" data-sky="34" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice"><path fill="#53304C" d="M75 460L79.8 170h20.4L105 460z"/><path fill="#4A2945" d="M91.5 460V170h8.7L105 460z"/><path fill="#7A4560" opacity=".75" d="M78.6 220h22.8v4.8h-22.8z"/><path fill="#7A4560" opacity=".75" d="M77.9 275h24.1v4.8h-24.1z"/><path fill="#7A4560" opacity=".75" d="M77.3 330h25.4v4.8h-25.4z"/><path fill="#7A4560" d="M73.5 163.4h33l-5.4 9h-22.2z"/><path fill="#6A3A57" d="M79.2 164C75 149 85.5 141.5 90 131C94.5 141.5 105 149 100.8 164z"/><path fill="#53304C" d="M156.7 370V291H263.3V370z"/><path fill="#6A3A57" d="M150.8 293C121.2 237.5 173 196.8 210 156.1C247 196.8 298.8 237.5 269.2 293z"/><path fill="#5A304D" d="M218.9 293C247 241.2 228.5 196.8 210 156.1C247 196.8 298.8 237.5 269.2 293z"/><path fill="none" stroke="#5A304D" stroke-width="2.2" d="M164.1 293C141.2 237.5 177.9 196.8 210 156.1"/><path fill="none" stroke="#5A304D" stroke-width="2.2" d="M187.8 293C176.7 237.5 194.5 196.8 210 156.1"/><path fill="#7A4560" d="M147.8 287.8h124.3v9.6h-124.3z"/><path stroke="#7A4560" stroke-width="3" d="M210 159.8v-25.9"/><path fill="#53304C" d="M120 460V330h220V460z"/><path fill="#7A4560" opacity=".6" d="M120 330h220v5h-220z"/><path fill="#4A2945" d="M130.6 460V405.3C130.6 378.5 137.4 370.5 142 360.6C146.6 370.5 153.4 378.5 153.4 405.3V460z"/><path fill="#4A2945" d="M174.6 460V405.3C174.6 378.5 181.4 370.5 186 360.6C190.6 370.5 197.4 378.5 197.4 405.3V460z"/><path fill="#4A2945" d="M218.6 460V405.3C218.6 378.5 225.4 370.5 230 360.6C234.6 370.5 241.4 378.5 241.4 405.3V460z"/><path fill="#4A2945" d="M262.6 460V405.3C262.6 378.5 269.4 370.5 274 360.6C278.6 370.5 285.4 378.5 285.4 405.3V460z"/><path fill="#4A2945" d="M306.6 460V405.3C306.6 378.5 313.4 370.5 318 360.6C322.6 370.5 329.4 378.5 329.4 405.3V460z"/><path fill="#53304C" d="M576.8 390V318H663.2V390z"/><path fill="#6A3A57" d="M572 320C548 275 590 242 620 209C650 242 692 275 668 320z"/><path fill="#5A304D" d="M627.2 320C650 278 635 242 620 209C650 242 692 275 668 320z"/><path fill="none" stroke="#5A304D" stroke-width="1.8" d="M582.8 320C564.2 275 594 242 620 209"/><path fill="none" stroke="#5A304D" stroke-width="1.8" d="M602 320C593 275 607.4 242 620 209"/><path fill="#7A4560" d="M569.6 315.8h100.8v7.8h-100.8z"/><path stroke="#7A4560" stroke-width="2.4" d="M620 212v-21"/><path fill="#53304C" d="M540 460V350h170V460z"/><path fill="#7A4560" opacity=".6" d="M540 350h170v5h-170z"/><path fill="#4A2945" d="M550.2 460V412.6C550.2 389.3 556.8 382.4 561.2 373.8C565.7 382.4 572.3 389.3 572.3 412.6V460z"/><path fill="#4A2945" d="M592.7 460V412.6C592.7 389.3 599.3 382.4 603.8 373.8C608.2 382.4 614.8 389.3 614.8 412.6V460z"/><path fill="#4A2945" d="M635.2 460V412.6C635.2 389.3 641.8 382.4 646.2 373.8C650.7 382.4 657.3 389.3 657.3 412.6V460z"/><path fill="#4A2945" d="M677.7 460V412.6C677.7 389.3 684.3 382.4 688.8 373.8C693.2 382.4 699.8 389.3 699.8 412.6V460z"/><path fill="#53304C" d="M745 460L749.8 150h20.4L775 460z"/><path fill="#4A2945" d="M761.5 460V150h8.7L775 460z"/><path fill="#7A4560" opacity=".75" d="M748.6 204h22.8v4.8h-22.8z"/><path fill="#7A4560" opacity=".75" d="M747.9 263.4h24.1v4.8h-24.1z"/><path fill="#7A4560" opacity=".75" d="M747.3 322.8h25.4v4.8h-25.4z"/><path fill="#7A4560" d="M743.5 143.4h33l-5.4 9h-22.2z"/><path fill="#6A3A57" d="M749.2 144C745 129 755.5 121.5 760 111C764.5 121.5 775 129 770.8 144z"/><path fill="#53304C" d="M938 340V248H1082V340z"/><path fill="#6A3A57" d="M930 250C890 175 960 120 1010 65C1060 120 1130 175 1090 250z"/><path fill="#5A304D" d="M1022 250C1060 180 1035 120 1010 65C1060 120 1130 175 1090 250z"/><path fill="none" stroke="#5A304D" stroke-width="3" d="M948 250C917 175 966.6 120 1010 65"/><path fill="none" stroke="#5A304D" stroke-width="3" d="M980 250C965 175 989 120 1010 65"/><path fill="#7A4560" d="M926 243h168v13h-168z"/><path stroke="#7A4560" stroke-width="4" d="M1010 70v-35"/><path fill="#53304C" d="M880 460V300h260V460z"/><path fill="#7A4560" opacity=".6" d="M880 300h260v5h-260z"/><path fill="#4A2945" d="M892.5 460V394.4C892.5 362.3 900.6 352.7 906 340.8C911.4 352.7 919.5 362.3 919.5 394.4V460z"/><path fill="#4A2945" d="M944.5 460V394.4C944.5 362.3 952.6 352.7 958 340.8C963.4 352.7 971.5 362.3 971.5 394.4V460z"/><path fill="#4A2945" d="M996.5 460V394.4C996.5 362.3 1004.6 352.7 1010 340.8C1015.4 352.7 1023.5 362.3 1023.5 394.4V460z"/><path fill="#4A2945" d="M1048.5 460V394.4C1048.5 362.3 1056.6 352.7 1062 340.8C1067.4 352.7 1075.5 362.3 1075.5 394.4V460z"/><path fill="#4A2945" d="M1100.5 460V394.4C1100.5 362.3 1108.6 352.7 1114 340.8C1119.4 352.7 1127.5 362.3 1127.5 394.4V460z"/><path fill="#53304C" d="M1313 460L1318.4 120h23.1L1347 460z"/><path fill="#4A2945" d="M1331.7 460V120h9.9L1347 460z"/><path fill="#7A4560" opacity=".75" d="M1317.1 180h25.8v5.4h-25.8z"/><path fill="#7A4560" opacity=".75" d="M1316.3 246h27.3v5.4h-27.3z"/><path fill="#7A4560" opacity=".75" d="M1315.6 312h28.8v5.4h-28.8z"/><path fill="#7A4560" d="M1311.3 112.5h37.4l-6.1 10.2h-25.2z"/><path fill="#6A3A57" d="M1317.8 113.2C1313 96.2 1324.9 87.7 1330 75.8C1335.1 87.7 1347 96.2 1342.2 113.2z"/><path fill="#53304C" d="M1442.4 380V298H1557.6V380z"/><path fill="#6A3A57" d="M1436 300C1404 240 1460 196 1500 152C1540 196 1596 240 1564 300z"/><path fill="#5A304D" d="M1509.6 300C1540 244 1520 196 1500 152C1540 196 1596 240 1564 300z"/><path fill="none" stroke="#5A304D" stroke-width="2.4" d="M1450.4 300C1425.6 240 1465.3 196 1500 152"/><path fill="none" stroke="#5A304D" stroke-width="2.4" d="M1476 300C1464 240 1483.2 196 1500 152"/><path fill="#7A4560" d="M1432.8 294.4h134.4v10.4h-134.4z"/><path stroke="#7A4560" stroke-width="3.2" d="M1500 156v-28"/><path fill="#53304C" d="M1400 460V340h220V460z"/><path fill="#7A4560" opacity=".6" d="M1400 340h220v5h-220z"/><path fill="#4A2945" d="M1410.6 460V409C1410.6 383.9 1417.4 376.5 1422 367.2C1426.6 376.5 1433.4 383.9 1433.4 409V460z"/><path fill="#4A2945" d="M1454.6 460V409C1454.6 383.9 1461.4 376.5 1466 367.2C1470.6 376.5 1477.4 383.9 1477.4 409V460z"/><path fill="#4A2945" d="M1498.6 460V409C1498.6 383.9 1505.4 376.5 1510 367.2C1514.6 376.5 1521.4 383.9 1521.4 409V460z"/><path fill="#4A2945" d="M1542.6 460V409C1542.6 383.9 1549.4 376.5 1554 367.2C1558.6 376.5 1565.4 383.9 1565.4 409V460z"/><path fill="#4A2945" d="M1586.6 460V409C1586.6 383.9 1593.4 376.5 1598 367.2C1602.6 376.5 1609.4 383.9 1609.4 409V460z"/></svg><svg class="sky sky--mid" data-sky="16" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice"><path fill="#3B2547" d="M-20 460V336h250V460z"/><path fill="#DDB477" opacity=".6" d="M-20 336h250v5h-250z"/><path fill="#2C1A38" d="M-10 460V407.5C-10 381.7 -3.5 374.1 0.8 364.6C5.2 374.1 11.7 381.7 11.7 407.5V460z"/><path class=lit fill="#EBC58A" d="M31.7 460V407.5C31.7 381.7 38.2 374.1 42.5 364.6C46.8 374.1 53.3 381.7 53.3 407.5V460z"/><path fill="#2C1A38" d="M73.3 460V407.5C73.3 381.7 79.8 374.1 84.2 364.6C88.5 374.1 95 381.7 95 407.5V460z"/><path fill="#2C1A38" d="M115 460V407.5C115 381.7 121.5 374.1 125.8 364.6C130.2 374.1 136.7 381.7 136.7 407.5V460z"/><path class=lit fill="#EBC58A" d="M156.7 460V407.5C156.7 381.7 163.2 374.1 167.5 364.6C171.8 374.1 178.3 381.7 178.3 407.5V460z"/><path fill="#2C1A38" d="M198.3 460V407.5C198.3 381.7 204.8 374.1 209.2 364.6C213.5 374.1 220 381.7 220 407.5V460z"/><path fill="#3B2547" d="M288.2 390V319H371.8V390z"/><path fill="#6E94A8" d="M283.6 321C260.4 277.5 301 245.6 330 213.7C359 245.6 399.6 277.5 376.4 321z"/><path fill="#4C7088" d="M337 321C359 280.4 344.5 245.6 330 213.7C359 245.6 399.6 277.5 376.4 321z"/><path fill="none" stroke="#4C7088" stroke-width="1.7" d="M294 321C276.1 277.5 304.8 245.6 330 213.7"/><path fill="none" stroke="#4C7088" stroke-width="1.7" d="M312.6 321C303.9 277.5 317.8 245.6 330 213.7"/><path fill="#DDB477" d="M281.3 316.9h97.4v7.5h-97.4z"/><path stroke="#DDB477" stroke-width="2.3" d="M330 216.6v-20.3"/><path fill="#3B2547" d="M262 460V290h136V460z"/><path fill="none" stroke="#DDB477" stroke-width="4" opacity=".8" d="M271 460V299h118V460"/><path fill="#2C1A38" d="M289.2 460V386.5C289.2 350.4 313.7 339.8 330 326.4C346.3 339.8 370.8 350.4 370.8 386.5V460z"/><path class="lit" fill="#EBC58A" d="M311 460V412.3C311 388.8 322.4 381.9 330 373.2C337.6 381.9 349 388.8 349 412.3V460z"/><path fill="#3B2547" d="M398 460V356h200V460z"/><path fill="#DDB477" opacity=".6" d="M398 356h200v5h-200z"/><path fill="#2C1A38" d="M407.6 460V414.8C407.6 392.6 413.8 386 418 377.8C422.2 386 428.4 392.6 428.4 414.8V460z"/><path fill="#2C1A38" d="M447.6 460V414.8C447.6 392.6 453.8 386 458 377.8C462.2 386 468.4 392.6 468.4 414.8V460z"/><path class=lit fill="#EBC58A" d="M487.6 460V414.8C487.6 392.6 493.8 386 498 377.8C502.2 386 508.4 392.6 508.4 414.8V460z"/><path fill="#2C1A38" d="M527.6 460V414.8C527.6 392.6 533.8 386 538 377.8C542.2 386 548.4 392.6 548.4 414.8V460z"/><path fill="#2C1A38" d="M567.6 460V414.8C567.6 392.6 573.8 386 578 377.8C582.2 386 588.4 392.6 588.4 414.8V460z"/><path fill="#3B2547" d="M842 460L847.8 170h24.5L878 460z"/><path fill="#2C1A38" d="M861.8 460V170h10.4L878 460z"/><path fill="#DDB477" opacity=".75" d="M846.3 220h27.4v5.8h-27.4z"/><path fill="#DDB477" opacity=".75" d="M845.5 275h28.9v5.8h-28.9z"/><path fill="#DDB477" opacity=".75" d="M844.7 330h30.5v5.8h-30.5z"/><path fill="#DDB477" d="M840.2 162.1h39.6l-6.5 10.8h-26.6z"/><path fill="#6E94A8" d="M847 162.8C842 144.8 854.6 135.8 860 123.2C865.4 135.8 878 144.8 873 162.8z"/><path fill="#3B2547" d="M878 460V328h150V460z"/><path fill="#DDB477" opacity=".6" d="M878 328h150v5h-150z"/><path fill="#2C1A38" d="M890 460V404.6C890 377.4 897.8 369.4 903 359.3C908.2 369.4 916 377.4 916 404.6V460z"/><path class=lit fill="#EBC58A" d="M940 460V404.6C940 377.4 947.8 369.4 953 359.3C958.2 369.4 966 377.4 966 404.6V460z"/><path fill="#2C1A38" d="M990 460V404.6C990 377.4 997.8 369.4 1003 359.3C1008.2 369.4 1016 377.4 1016 404.6V460z"/><path fill="#3B2547" d="M1063.8 332V244H1196.2V332z"/><path fill="#6E94A8" d="M1056.4 246C1019.6 177 1084 126.4 1130 75.8C1176 126.4 1240.4 177 1203.6 246z"/><path fill="#4C7088" d="M1141 246C1176 181.6 1153 126.4 1130 75.8C1176 126.4 1240.4 177 1203.6 246z"/><path fill="none" stroke="#4C7088" stroke-width="2.8" d="M1073 246C1044.4 177 1090.1 126.4 1130 75.8"/><path fill="none" stroke="#4C7088" stroke-width="2.8" d="M1102.4 246C1088.6 177 1110.7 126.4 1130 75.8"/><path fill="#DDB477" d="M1052.7 239.6h154.6v12h-154.6z"/><path stroke="#DDB477" stroke-width="3.7" d="M1130 80.4v-32.2"/><path fill="#3B2547" d="M1030 460V224h200V460z"/><path fill="none" stroke="#DDB477" stroke-width="4" opacity=".8" d="M1039 460V233h182V460"/><path fill="#2C1A38" d="M1070 460V360.4C1070 311.5 1106 297 1130 278.9C1154 297 1190 311.5 1190 360.4V460z"/><path class="lit" fill="#EBC58A" d="M1102 460V399.2C1102 369.3 1118.8 360.5 1130 349.4C1141.2 360.5 1158 369.3 1158 399.2V460z"/><path fill="#3B2547" d="M1230 460V328h150V460z"/><path fill="#DDB477" opacity=".6" d="M1230 328h150v5h-150z"/><path class=lit fill="#EBC58A" d="M1242 460V404.6C1242 377.4 1249.8 369.4 1255 359.3C1260.2 369.4 1268 377.4 1268 404.6V460z"/><path fill="#2C1A38" d="M1292 460V404.6C1292 377.4 1299.8 369.4 1305 359.3C1310.2 369.4 1318 377.4 1318 404.6V460z"/><path fill="#2C1A38" d="M1342 460V404.6C1342 377.4 1349.8 369.4 1355 359.3C1360.2 369.4 1368 377.4 1368 404.6V460z"/><path fill="#3B2547" d="M1380 460L1385.8 170h24.5L1416 460z"/><path fill="#2C1A38" d="M1399.8 460V170h10.4L1416 460z"/><path fill="#DDB477" opacity=".75" d="M1384.3 220h27.4v5.8h-27.4z"/><path fill="#DDB477" opacity=".75" d="M1383.5 275h28.9v5.8h-28.9z"/><path fill="#DDB477" opacity=".75" d="M1382.7 330h30.5v5.8h-30.5z"/><path fill="#DDB477" d="M1378.2 162.1h39.6l-6.5 10.8h-26.6z"/><path fill="#6E94A8" d="M1385 162.8C1380 144.8 1392.6 135.8 1398 123.2C1403.4 135.8 1416 144.8 1411 162.8z"/><path fill="#3B2547" d="M1416 460V350h210V460z"/><path fill="#DDB477" opacity=".6" d="M1416 350h210v5h-210z"/><path fill="#2C1A38" d="M1426.1 460V412.6C1426.1 389.3 1432.6 382.4 1437 373.8C1441.4 382.4 1447.9 389.3 1447.9 412.6V460z"/><path class=lit fill="#EBC58A" d="M1468.1 460V412.6C1468.1 389.3 1474.6 382.4 1479 373.8C1483.4 382.4 1489.9 389.3 1489.9 412.6V460z"/><path fill="#2C1A38" d="M1510.1 460V412.6C1510.1 389.3 1516.6 382.4 1521 373.8C1525.4 382.4 1531.9 389.3 1531.9 412.6V460z"/><path class=lit fill="#EBC58A" d="M1552.1 460V412.6C1552.1 389.3 1558.6 382.4 1563 373.8C1567.4 382.4 1573.9 389.3 1573.9 412.6V460z"/><path fill="#2C1A38" d="M1594.1 460V412.6C1594.1 389.3 1600.6 382.4 1605 373.8C1609.4 382.4 1615.9 389.3 1615.9 412.6V460z"/></svg><svg class="sky sky--near" data-sky="0" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice"><path fill="#241833" d="M41.2 438V376H98.8V438z"/><path fill="#4F7389" d="M38 378C22 348 50 326 70 304C90 326 118 348 102 378z"/><path fill="#38566B" d="M74.8 378C90 350 80 326 70 304C90 326 118 348 102 378z"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M45.2 378C32.8 348 52.6 326 70 304"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M58 378C52 348 61.6 326 70 304"/><path fill="#B88F55" d="M36.4 375.2h67.2v5.2h-67.2z"/><path stroke="#B88F55" stroke-width="2" d="M70 306v-14"/><path fill="#241833" d="M0 460V386h150V460z"/><path fill="#B88F55" opacity=".6" d="M0 386h150v5h-150z"/><path fill="#180F24" d="M7.2 460V425.7C7.2 408.8 11.9 403.8 15 397.6C18.1 403.8 22.8 408.8 22.8 425.7V460z"/><path fill="#180F24" d="M37.2 460V425.7C37.2 408.8 41.9 403.8 45 397.6C48.1 403.8 52.8 408.8 52.8 425.7V460z"/><path fill="#180F24" d="M67.2 460V425.7C67.2 408.8 71.9 403.8 75 397.6C78.1 403.8 82.8 408.8 82.8 425.7V460z"/><path class=lit fill="#EBC58A" d="M97.2 460V425.7C97.2 408.8 101.9 403.8 105 397.6C108.1 403.8 112.8 408.8 112.8 425.7V460z"/><path fill="#180F24" d="M127.2 460V425.7C127.2 408.8 131.9 403.8 135 397.6C138.1 403.8 142.8 408.8 142.8 425.7V460z"/><path fill="#241833" d="M620 460V380h210V460z"/><path fill="#B88F55" opacity=".6" d="M620 380h210v5h-210z"/><path fill="#180F24" d="M627.2 460V423.5C627.2 405.6 631.9 400.2 635 393.6C638.1 400.2 642.8 405.6 642.8 423.5V460z"/><path class=lit fill="#EBC58A" d="M657.2 460V423.5C657.2 405.6 661.9 400.2 665 393.6C668.1 400.2 672.8 405.6 672.8 423.5V460z"/><path fill="#180F24" d="M687.2 460V423.5C687.2 405.6 691.9 400.2 695 393.6C698.1 400.2 702.8 405.6 702.8 423.5V460z"/><path fill="#180F24" d="M717.2 460V423.5C717.2 405.6 721.9 400.2 725 393.6C728.1 400.2 732.8 405.6 732.8 423.5V460z"/><path fill="#180F24" d="M747.2 460V423.5C747.2 405.6 751.9 400.2 755 393.6C758.1 400.2 762.8 405.6 762.8 423.5V460z"/><path class=lit fill="#EBC58A" d="M777.2 460V423.5C777.2 405.6 781.9 400.2 785 393.6C788.1 400.2 792.8 405.6 792.8 423.5V460z"/><path fill="#180F24" d="M807.2 460V423.5C807.2 405.6 811.9 400.2 815 393.6C818.1 400.2 822.8 405.6 822.8 423.5V460z"/><path fill="#241833" d="M693.3 424V360H756.7V424z"/><path fill="#4F7389" d="M689.8 362C672.2 329 703 304.8 725 280.6C747 304.8 777.8 329 760.2 362z"/><path fill="#38566B" d="M730.3 362C747 331.2 736 304.8 725 280.6C747 304.8 777.8 329 760.2 362z"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M697.7 362C684.1 329 705.9 304.8 725 280.6"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M711.8 362C705.2 329 715.8 304.8 725 280.6"/><path fill="#B88F55" d="M688 358.9h73.9v5.7h-73.9z"/><path stroke="#B88F55" stroke-width="2" d="M725 282.8v-15.4"/><path fill="#241833" d="M1290 460V382h310V460z"/><path fill="#B88F55" opacity=".6" d="M1290 382h310v5h-310z"/><path fill="#180F24" d="M1297.4 460V424.2C1297.4 406.6 1302.3 401.4 1305.5 394.9C1308.7 401.4 1313.6 406.6 1313.6 424.2V460z"/><path fill="#180F24" d="M1328.4 460V424.2C1328.4 406.6 1333.3 401.4 1336.5 394.9C1339.7 401.4 1344.6 406.6 1344.6 424.2V460z"/><path class=lit fill="#EBC58A" d="M1359.4 460V424.2C1359.4 406.6 1364.3 401.4 1367.5 394.9C1370.7 401.4 1375.6 406.6 1375.6 424.2V460z"/><path fill="#180F24" d="M1390.4 460V424.2C1390.4 406.6 1395.3 401.4 1398.5 394.9C1401.7 401.4 1406.6 406.6 1406.6 424.2V460z"/><path fill="#180F24" d="M1421.4 460V424.2C1421.4 406.6 1426.3 401.4 1429.5 394.9C1432.7 401.4 1437.6 406.6 1437.6 424.2V460z"/><path fill="#180F24" d="M1452.4 460V424.2C1452.4 406.6 1457.3 401.4 1460.5 394.9C1463.7 401.4 1468.6 406.6 1468.6 424.2V460z"/><path fill="#180F24" d="M1483.4 460V424.2C1483.4 406.6 1488.3 401.4 1491.5 394.9C1494.7 401.4 1499.6 406.6 1499.6 424.2V460z"/><path class=lit fill="#EBC58A" d="M1514.4 460V424.2C1514.4 406.6 1519.3 401.4 1522.5 394.9C1525.7 401.4 1530.6 406.6 1530.6 424.2V460z"/><path fill="#180F24" d="M1545.4 460V424.2C1545.4 406.6 1550.3 401.4 1553.5 394.9C1556.7 401.4 1561.6 406.6 1561.6 424.2V460z"/><path fill="#180F24" d="M1576.4 460V424.2C1576.4 406.6 1581.3 401.4 1584.5 394.9C1587.7 401.4 1592.6 406.6 1592.6 424.2V460z"/><path fill="#241833" d="M1446.9 426V361H1513.1V426z"/><path fill="#4F7389" d="M1443.2 363C1424.8 328.5 1457 303.2 1480 277.9C1503 303.2 1535.2 328.5 1516.8 363z"/><path fill="#38566B" d="M1485.5 363C1503 330.8 1491.5 303.2 1480 277.9C1503 303.2 1535.2 328.5 1516.8 363z"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M1451.5 363C1437.2 328.5 1460 303.2 1480 277.9"/><path fill="none" stroke="#38566B" stroke-width="1.5" d="M1466.2 363C1459.3 328.5 1470.3 303.2 1480 277.9"/><path fill="#B88F55" d="M1441.4 359.8h77.3v6h-77.3z"/><path stroke="#B88F55" stroke-width="2" d="M1480 280.2v-16.1"/><path fill="#140F22" d="M0 460V424C240 404 420 432 700 418S1240 434 1600 412V460z"/></svg></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Подарки в Telegram · Узбекистан</p>
-        <h1 class="hero__title" data-i18n="hero.title" data-split>Подарите <em class="ikat-text">радость</em> прямо в&nbsp;Telegram</h1>
-        <p class="lead" data-i18n="hero.lead">Подарочные сертификаты магазинов Узбекистана и анимационные подарки. Выберите подарок, оплатите через Click или Payme и отправьте другу. Всё происходит внутри Telegram.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary btn--lg magnetic" data-bot href="https://t.me/" target="_blank" rel="noopener"><span data-i18n="hero.cta1">Выбрать подарок</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost btn--lg" href="#journey"><span data-i18n="nav.how">Как это работает</span></a>
-        </div>
-        <ul class="facts"><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span><span><b>Click · Payme</b><small data-i18n="fx.pay">способы оплаты</small></span></li><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>UZ · RU</b><small data-i18n="fx.lang">два языка</small></span></li><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>24/7</b><small data-i18n="fx.time">без выходных</small></span></li></ul>
+        <h1 data-i18n="k.h1" class="hero__title" data-split>Подарок <em class="ikat-text">за минуту,</em> прямо в&nbsp;чат</h1>
+        <p data-i18n="k.lead" class="lead">Не знаете, что подарить? Отправьте сертификат в Telegram, и друг сам выберет, что хочет.</p>
+        <div class="hero__actions"><a class="btn btn--primary btn--lg magnetic" data-bot href="https://t.me/tuhfaqluz_bot" target="_blank" rel="noopener"><span data-i18n="k.go">Подарить в Telegram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost btn--lg" href="#try"><span data-i18n="k.c2">Попробовать здесь</span></a></div>
+        <ul class="facts"><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg></span><span><b data-i18n="k.f0">0 сум сверху</b><small data-i18n="k.f0s">платите ровно сумму подарка</small></span></li><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9c-6 0-6 6 0 6 4 0 6-6 10-6 6 0 6 6 0 6-4 0-6-6-10-6z"/></svg></span><span><b data-i18n="k.f1">Не сгорает</b><small data-i18n="k.f1s">друг потратит, когда захочет</small></span></li><li><span class="facts__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span><span><b data-i18n="k.f2">Click и Payme</b><small data-i18n="k.f2s">оплата, как привыкли</small></span></li></ul>
       </div>
-
-      <div class="hero__stage" aria-hidden="true">
-        <div class="layer l-phone"><div class="px" data-depth="0.35"><div class="float">
-          <div class="phone phone--hero"><div class="screen"><div class="app">
-            <div class="app-head"><span data-i18n="ui.mygifts">Мои подарки</span><span class="app-count">3</span></div>
-            <div class="rows">
-              <div class="gift-row"><span class="gi gi--cert"></span><span class="gift-row__txt"><b data-i18n="ui.certBooks">Сертификат · Книги</b><small class="mono">200 000 <span data-i18n="cur">сум</span></small></span><span class="pill pill--ok" data-i18n="ui.stActive">Активен</span></div>
-              <div class="gift-row"><span class="gi gi--anim"></span><span class="gift-row__txt"><b data-i18n="ui.anorGift">Подарок «Анор»</b><small data-i18n="ui.animation">Анимация</small></span><span class="pill pill--sky" data-i18n="ui.stOpened">Открыт</span></div>
-              <div class="gift-row is-muted"><span class="gi gi--flow"></span><span class="gift-row__txt"><b data-i18n="ui.certFlowers">Сертификат · Цветы</b><small class="mono">150 000 <span data-i18n="cur">сум</span></small></span><span class="pill pill--muted" data-i18n="ui.stSent">Переслан</span></div>
-            </div>
-            <div class="app-qr"><div class="qr" data-qr="4"></div><div class="app-qr__txt"><b data-i18n="ui.showQr">Покажите QR-код на кассе</b><small class="mono" data-i18n="ui.validFull">Действует до 31.12.2026</small></div></div>
-          </div></div></div>
-        </div></div></div>
-
-        <div class="layer l-cert"><div class="px" data-depth="1.1"><div class="float f2">
-          <div class="cert cert--mini">
-            <div class="cert__top"><span class="cert__shop" data-i18n="cert.shop">Книжная лавка</span><span class="cert__tag" data-i18n="cert.tag">Сертификат</span></div>
-            <div class="cert__amount">200 000 <span class="cur" data-i18n="cur">сум</span></div>
-            <div class="cert__bottom"><small class="mono" data-i18n="cert.until">до 31.12.2026</small><div class="qr" data-qr="9"></div></div>
-          </div>
-        </div></div></div>
-
-        <div class="layer l-box"><div class="px" data-depth="0.8"><div class="float f3">
-          <div class="giftbox" id="heroBox" data-cursor>
-            <span class="giftbox__glow"></span>
-            <span class="giftbox__inside"><svg viewBox="0 0 120 130"><defs><radialGradient id="pgA" cx="38%" cy="40%" r="70%"><stop offset="0" style="stop-color:var(--anor-light)"/><stop offset=".55" style="stop-color:var(--anor)"/><stop offset="1" style="stop-color:var(--anor-deep)"/></radialGradient></defs><path d="M45 28 L49 8 L55 21 L60 4 L65 21 L71 8 L75 28 Z" style="fill:var(--anor-deep)"/><circle cx="60" cy="77" r="48" fill="url(#pgA)"/><ellipse cx="42" cy="58" rx="13" ry="7.5" transform="rotate(-35 42 58)" style="fill:var(--white);opacity:.35"/></svg></span>
-            <span class="giftbox__body"><i class="rib rib--v"></i><i class="rib rib--h"></i></span>
-            <span class="giftbox__lid"><i class="rib rib--v"></i><span class="bow"><i></i><i></i></span></span>
-          </div>
-        </div></div></div>
+      <div class="hero__stage" aria-hidden="true"><span class="moon"></span><svg data-k="1.15" class="fly fly--hero" viewBox="0 0 1440 700" aria-hidden="true" overflow="visible"><path class="fly__trail" d="M-80 560C180 470 330 640 560 560S760 180 930 150 1130 330 1010 370 860 210 1080 110 1380 90 1540 20"/><g class="plane"><path fill="#F5F0FA" d="M34 0L-26-22-14-2z"/><path fill="#C9BEDD" d="M34 0L-14-2-10 22z"/><path fill="#8D7FAE" d="M-14-2L-10 22-2 6z"/></g></svg>
+        <div class="layer l-mob"><div class="px" data-depth="0.4"><div class="float"><div class="mob" id="hm" data-v="1">
+          <div class="mv mv1"><p data-i18n="k.ch">Тимур</p><div class="msg m0"><span data-i18n="k.m0">Сегодня праздную!</span></div><div class="msg m1"><span data-i18n="k.m1">С днём рождения!</span></div><div class="msg m2"><div class="gf"><i></i><i></i><span class="bow"><i></i><i></i></span><span class="gf__l"><span class="logo__mark"></span>tuhfa</span><small data-i18n="k.gc">Подарочный сертификат</small><b>200 000 <span data-i18n="cur">сум</span></b></div><span class="opn"><span data-i18n="k.op">Открыть подарок</span></span></div><div class="msg m3"><span data-i18n="m.g3">Ого, спасибо!</span></div></div>
+        </div></div></div></div>
+        <div class="layer l-box"><div class="px" data-depth="0.8"><div class="float f3"><div class="giftbox"><span class="giftbox__body"><i class="rib rib--v"></i><i class="rib rib--h"></i></span><span class="giftbox__lid"><i class="rib rib--v"></i><span class="bow"><i></i><i></i></span></span></div></div></div></div>
       </div>
     </div>
   </section>
-
-  <!-- RIBBONS -->
-  <div class="bands" aria-hidden="true">
-    <div class="band band--ikat"></div>
-    <div class="band band--text"><div class="band__track">
-      <div class="band__group">
-        <span class="band__item" data-i18n="band.1">Сертификаты магазинов</span>
-        <span class="band__item" data-i18n="band.2">Анимационные подарки</span>
-        <span class="band__item" data-i18n="band.3">Click и Payme</span>
-        <span class="band__item" data-i18n="band.4">QR-код на кассе</span>
-        <span class="band__item">O‘zbekcha · Русский</span>
-        <span class="band__item">24/7</span>
-      </div>
-      <div class="band__group">
-        <span class="band__item" data-i18n="band.1">Сертификаты магазинов</span>
-        <span class="band__item" data-i18n="band.2">Анимационные подарки</span>
-        <span class="band__item" data-i18n="band.3">Click и Payme</span>
-        <span class="band__item" data-i18n="band.4">QR-код на кассе</span>
-        <span class="band__item">O‘zbekcha · Русский</span>
-        <span class="band__item">24/7</span>
-      </div>
-    </div></div>
+  <div class="bands tks">
+    <p data-i18n="k.kh" class="tks__h">Друг потратит там, где ему нравится</p>
+    <div class="band band--tk" aria-hidden="true"><div class="band__track"><div class="band__group"><div class="tk" style="--c:#C24A60;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="24" r="6"/><circle cx="25" cy="24" r="6"/><path d="M12 19L24 3M22 19L10 3"/></svg><div><b data-i18n="m.k0">Салон красоты</b><span>300 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#463A6B;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="28" height="18" rx="3"/><path d="M3 12L30 4M9 10l4 3M18 7l4 3M14 18l7 3.500-7 3.500z"/></svg><div><b data-i18n="m.k1">Кинотеатр</b><span>100 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#DDB477;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h20v9a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7zM25 15h2a4 4 0 0 1 0 8h-2M11 8c-2-2 2-3 0-5M18 8c-2-2 2-3 0-5"/></svg><div><b data-i18n="m.k2">Кофейня</b><span>50 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#2E7D5E;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17h12M8 9v16M4 12v10M26 9v16M30 12v10"/></svg><div><b data-i18n="m.k3">Фитнес-клуб</b><span>300 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#2A4B60;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22v-6l4-1 4-7h11l4 7 3 1v6zM9 15h18"/><circle cx="10" cy="24" r="3.500"/><circle cx="24" cy="24" r="3.500"/></svg><div><b data-i18n="m.k4">Автосервис</b><span>150 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#E08A4B;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21C8 17 8 3 17 3s9 14 0 18zM17 21l-2 3h4zM17 24c-5 3 5 4 0 7"/></svg><div><b data-i18n="m.k5">Детский центр</b><span>200 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#F3EEF8;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-4-3-9-3-13-2v20c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2zM17 8v20"/></svg><div><b data-i18n="m.k6">Книжный</b><span>100 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#8DB3C8;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="22" height="16" rx="2"/><path d="M2 27h30"/></svg><div><b data-i18n="m.k7">Электроника</b><span>500 000 <span data-i18n="cur">сум</span></span></div></div></div><div class="band__group"><div class="tk" style="--c:#C24A60;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="24" r="6"/><circle cx="25" cy="24" r="6"/><path d="M12 19L24 3M22 19L10 3"/></svg><div><b data-i18n="m.k0">Салон красоты</b><span>300 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#463A6B;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="28" height="18" rx="3"/><path d="M3 12L30 4M9 10l4 3M18 7l4 3M14 18l7 3.500-7 3.500z"/></svg><div><b data-i18n="m.k1">Кинотеатр</b><span>100 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#DDB477;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h20v9a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7zM25 15h2a4 4 0 0 1 0 8h-2M11 8c-2-2 2-3 0-5M18 8c-2-2 2-3 0-5"/></svg><div><b data-i18n="m.k2">Кофейня</b><span>50 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#2E7D5E;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17h12M8 9v16M4 12v10M26 9v16M30 12v10"/></svg><div><b data-i18n="m.k3">Фитнес-клуб</b><span>300 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#2A4B60;--k:#fff"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22v-6l4-1 4-7h11l4 7 3 1v6zM9 15h18"/><circle cx="10" cy="24" r="3.500"/><circle cx="24" cy="24" r="3.500"/></svg><div><b data-i18n="m.k4">Автосервис</b><span>150 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#E08A4B;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21C8 17 8 3 17 3s9 14 0 18zM17 21l-2 3h4zM17 24c-5 3 5 4 0 7"/></svg><div><b data-i18n="m.k5">Детский центр</b><span>200 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#F3EEF8;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8c-4-3-9-3-13-2v20c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2zM17 8v20"/></svg><div><b data-i18n="m.k6">Книжный</b><span>100 000 <span data-i18n="cur">сум</span></span></div></div><div class="tk" style="--c:#8DB3C8;--k:#1A1430"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="22" height="16" rx="2"/><path d="M2 27h30"/></svg><div><b data-i18n="m.k7">Электроника</b><span>500 000 <span data-i18n="cur">сум</span></span></div></div></div></div></div>
   </div>
-
-  <!-- GIFTS -->
-  <section class="section gifts" id="gifts">
-    <span class="deco deco--1" data-speed="0.8" aria-hidden="true"></span>
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-i18n="g.eyebrow">Что подарить</p>
-        <h2 data-i18n="g.title" data-split>Два вида подарков на старте</h2>
-        <p class="lead" data-i18n="g.lead" data-reveal>Сертификат, чтобы друг сам выбрал подарок в любимом магазине. Или анимационный подарок, который радует сразу.</p>
-      </header>
-
-      <div class="gifts__grid">
-        <article class="gcard" data-tilt data-reveal>
-          <div class="gcard__media">
-            <div class="cert-stage" data-speed="0.12">
-              <div class="cert" id="certDemo">
-                <div class="cert__top"><span class="cert__shop"><i class="cert__logo"></i><span data-i18n="cert.shop">Книжная лавка</span></span><span class="cert__tag" data-i18n="cert.tag">Сертификат</span></div>
-                <div class="cert__amount"><span id="certAmt">200 000</span> <span class="cur" data-i18n="cur">сум</span></div>
-                <div class="cert__bottom"><div class="cert__valid"><small data-i18n="cert.validLabel">Срок действия</small><b>31.12.2026</b></div><div class="qr" data-qr="7"></div></div>
-              </div>
-            </div>
-            <div class="picker">
-              <p class="picker__label mono" id="pickLabel" data-i18n="g.pick">Выберите номинал</p>
-              <div class="amounts" role="radiogroup" aria-labelledby="pickLabel">
-                <button type="button" class="amt" role="radio" aria-checked="false" data-amt="100000">100 000</button>
-                <button type="button" class="amt" role="radio" aria-checked="true" data-amt="200000">200 000</button>
-                <button type="button" class="amt" role="radio" aria-checked="false" data-amt="500000">500 000</button>
-                <button type="button" class="amt" role="radio" aria-checked="false" data-amt="custom" data-i18n="g.custom">Своя сумма</button>
-              </div>
-              <div class="custom" id="customBox" hidden>
-                <label for="amtRange" data-i18n="g.range">Сумма на выбор покупателя</label>
-                <input type="range" id="amtRange" min="50000" max="2000000" step="10000" value="350000">
-              </div>
-            </div>
-          </div>
-          <div class="gcard__body">
-            <span class="gcard__label" data-i18n="g.c1label">Сертификат партнёра</span>
-            <h3 data-i18n="g.c1title">Подарочный сертификат</h3>
-            <p data-i18n="g.c1text">Сертификат магазина-партнёра на фиксированную сумму или на сумму по выбору покупателя. Получатель показывает QR-код на кассе.</p>
-            <ul class="ticks">
-              <li data-i18n="g.c1b1">Срок действия указан на сертификате</li>
-              <li data-i18n="g.c1b2">Погашается только один раз</li>
-              <li data-i18n="g.c1b3">Каждый сертификат проверен перед публикацией</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="gcard" data-tilt data-reveal>
-          <div class="gcard__media gcard__media--box">
-            <span class="hint mono" data-i18n="g.hint">Нажмите на коробку</span>
-            <div class="box-zone">
-              <div class="giftbox" id="demoBox" data-cursor role="button" tabindex="0" aria-label="Открыть подарок">
-                <span class="giftbox__glow"></span>
-                <span class="giftbox__inside"><svg viewBox="0 0 120 130"><defs><radialGradient id="pgB" cx="38%" cy="40%" r="70%"><stop offset="0" style="stop-color:var(--anor-light)"/><stop offset=".55" style="stop-color:var(--anor)"/><stop offset="1" style="stop-color:var(--anor-deep)"/></radialGradient></defs><path d="M45 28 L49 8 L55 21 L60 4 L65 21 L71 8 L75 28 Z" style="fill:var(--anor-deep)"/><circle cx="60" cy="77" r="48" fill="url(#pgB)"/><ellipse cx="42" cy="58" rx="13" ry="7.5" transform="rotate(-35 42 58)" style="fill:var(--white);opacity:.35"/></svg></span>
-                <span class="giftbox__body"><i class="rib rib--v"></i><i class="rib rib--h"></i></span>
-                <span class="giftbox__lid"><i class="rib rib--v"></i><span class="bow"><i></i><i></i></span></span>
-              </div>
-            </div>
-            <div class="box-actions">
-              <button type="button" class="btn btn--primary" id="openBtn"><span id="openLabel">Открыть подарок</span></button>
-              <p class="box-status" id="boxStatus" aria-live="polite"></p>
-            </div>
-          </div>
-          <div class="gcard__body">
-            <span class="gcard__label" data-i18n="g.c2label">Без похода в магазин</span>
-            <h3 data-i18n="g.c2title">Анимационный подарок</h3>
-            <p data-i18n="g.c2text">Цифровой подарок с анимацией открытия. Получатель видит её при первом просмотре, а подарок остаётся в его коллекции.</p>
-            <ul class="ticks">
-              <li data-i18n="g.c2b1">Открывается прямо в Telegram</li>
-              <li data-i18n="g.c2b2">Можно оставить себе или переслать</li>
-              <li data-i18n="g.c2b3">Ничего не нужно сканировать</li>
-            </ul>
-          </div>
-        </article>
+  <section class="how how--b" id="story"><div class="how__pin"><div class="wrap">
+      <h2 data-i18n="k.how">Спасает, даже если забыли</h2>
+      <div class="how__s"><svg id="scene" viewBox="0 0 1240 460" role="img" aria-label="Вечером Азиза отправляет подарок Тимуру на праздник, а завтра он выбирает покупку в магазине">
+<g id="day" opacity="0"><path fill="#3E8099" d="M-1500-600h4240v1010H-1500z"/><circle cx="820" cy="80" r="52" fill="#F6E6C8"/></g>
+<g id="night"><path fill="#EBD3A8" d="M842 40a44 44 0 1 0 22 70a36 36 0 1 1-22-70z"/></g>
+<path fill="#1C1430" d="M-1500 400h4240v400H-1500z"/><path fill="#1C1430" opacity=".45" d="M-60 400V320h90v80zM350 400v-120h70v120zM820 400v-100h56v100z"/>
+<path fill="#6B2439" d="M40 190L185 96l145 94z"/><path fill="#DDB477" d="M62 190h246v210H62z"/><path fill="#EBC58A" d="M78 206h214v194H78z"/>
+<path fill="#463A6B" d="M96 224h62v64H96z"/><path d="M127 224v64M96 256h62" stroke="#EBD3A8" stroke-width="5"/>
+<path fill="#97364A" d="M120 330c0-22 124-22 124 0v70H120z"/><path fill="#C24A60" d="M106 346h28v54h-28zM230 346h28v54h-28zM128 366h108v34H128z"/>
+<g id="aziza"><path fill="#1A1430" d="M158 322c-10-54 6-78 28-78s38 24 28 78z"/><path fill="#8DB3C8" d="M154 372c-2-42 8-58 32-58s34 16 32 58z"/><circle cx="186" cy="282" r="21" fill="#E9BFA0"/><path fill="#1A1430" d="M163 282c-2-40 48-40 46 0-8-2-22-8-28-18-3 8-10 15-18 18z"/><path d="M160 340l18 16 26-8" fill="none" stroke="#E9BFA0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="199" y="326" width="19" height="32" rx="4" fill="#1A1430"/></g>
+<g id="think"><path fill="#fff" d="M232 214c0-30 74-30 74 0s-40 28-46 26l-14 16 0-20c-8-4-14-12-14-22z"/><text x="269" y="225" text-anchor="middle" font-size="30" fill="#C24A60">?</text></g>
+<path id="way" d="M210 330C290 90 480 60 600 268" fill="none" stroke="#EBD3A8" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+<path d="M452 130Q540 190 628 130T804 130" fill="none" stroke="#F5F0FA" stroke-width="3" opacity=".7"/><path fill="#C24A60" d="M467 146h26l-13 26z"/><path fill="#DDB477" d="M503 156h26l-13 26z"/><path fill="#8DB3C8" d="M539 157h26l-13 26z"/><path fill="#C24A60" d="M577 148h26l-13 26z"/><path fill="#DDB477" d="M651 115h26l-13 26z"/><path fill="#8DB3C8" d="M687 102h26l-13 26z"/><path fill="#C24A60" d="M727 104h26l-13 26z"/><path fill="#DDB477" d="M763 114h26l-13 26z"/>
+<g id="bal"><path d="M470 270C462 316 478 336 470 376" fill="none" stroke="#F5F0FA" stroke-width="2" opacity=".6"/><path fill="#C24A60" d="M470 270C426 246 436 196 470 196s34 50 0 74z"/><ellipse cx="459" cy="216" rx="5" ry="10" fill="#fff" opacity=".45"/><path d="M512 240C504 286 520 306 512 346" fill="none" stroke="#F5F0FA" stroke-width="2" opacity=".6"/><path fill="#8DB3C8" d="M512 240C468 216 478 166 512 166s34 50 0 74z"/><ellipse cx="501" cy="186" rx="5" ry="10" fill="#fff" opacity=".45"/><path d="M790 258C782 304 798 324 790 364" fill="none" stroke="#F5F0FA" stroke-width="2" opacity=".6"/><path fill="#DDB477" d="M790 258C746 234 756 184 790 184s34 50 0 74z"/><ellipse cx="779" cy="204" rx="5" ry="10" fill="#fff" opacity=".45"/></g>
+<g><path fill="#F3EEF8" d="M520 344h196v12H520z"/><path fill="#DCD0EA" d="M532 356h172v44H532z"/><path fill="#DE97A3" d="M660 312h46v32h-46z"/><path fill="#fff" d="M660 312h46v8c-6 10-12 0-16 6s-10 0-14-3-10 5-16-3z"/><path d="M683 312v-16" stroke="#DDB477" stroke-width="5"/><path id="fire" fill="#F0A85C" d="M683 280c9 10 6 18 0 18s-9-8 0-18z"/></g>
+<g id="bubs"><g id="conf"></g></g>
+<g><rect x="908" y="190" width="256" height="210" fill="#F3EEF8"/><path fill="#DCD0EA" d="M1100 190h64v210h-64z"/><rect x="900" y="118" width="272" height="58" rx="8" fill="#1A1430"/><text id="sign" x="1036" y="156" text-anchor="middle" font-size="26" fill="#EBD3A8">МАГАЗИН</text><rect x="1040" y="232" width="104" height="100" rx="8" fill="#8DB3C8"/><path fill="#C2D9E5" d="M1040 332l70-100h34l-70 100z"/><g id="shoe"><path fill="#C24A60" d="M1054 326v-26c10 6 18 4 24-2l26 16c12 2 16 6 16 12z"/><path fill="#fff" d="M1054 322h66v7h-66z"/></g><rect x="936" y="240" width="78" height="160" fill="#3B2547"/><g id="door"><rect x="936" y="240" width="78" height="160" fill="#97364A"/><rect x="946" y="252" width="58" height="62" rx="4" fill="#DE97A3"/><circle cx="1002" cy="330" r="5" fill="#EBD3A8"/></g><path fill="#F5F0FA" d="M900 176h34v34a17 17 0 0 1-34 0z"/><path fill="#C24A60" d="M934 176h34v34a17 17 0 0 1-34 0z"/><path fill="#F5F0FA" d="M968 176h34v34a17 17 0 0 1-34 0z"/><path fill="#C24A60" d="M1002 176h34v34a17 17 0 0 1-34 0z"/><path fill="#F5F0FA" d="M1036 176h34v34a17 17 0 0 1-34 0z"/><path fill="#C24A60" d="M1070 176h34v34a17 17 0 0 1-34 0z"/><path fill="#F5F0FA" d="M1104 176h34v34a17 17 0 0 1-34 0z"/><path fill="#C24A60" d="M1138 176h34v34a17 17 0 0 1-34 0z"/></g>
+<g id="man"><path id="legs" fill="#1A1430" d="M-13 0l5-50h8l1 50zM3 0l-1-50h9l4 50z"/><path fill="#5B4A8E" d="M-19-42c-3-34 0-54 19-54s22 20 19 54z"/><circle cy="-114" r="17" fill="#E9BFA0"/><path fill="#1A1430" d="M-18-114c-2-24 36-28 36-3-9 1-18-3-22-9-3 6-8 9-14 12z"/><path id="hat" fill="#DDB477" d="M-13-128L1-162l13 33z"/><g id="arms"><path d="M12-78l24-26M-12-78l-22-26" stroke="#E9BFA0" stroke-width="9" stroke-linecap="round"/></g><path id="arm" d="M12-78l20 18" stroke="#E9BFA0" stroke-width="9" stroke-linecap="round"/><g id="bag"><path fill="#EBD3A8" d="M20-62h34v38H20z"/><path d="M29-62c0-16 16-16 16 0" fill="none" stroke="#B88F55" stroke-width="4"/></g></g>
+<g id="gift"><rect x="-30" y="-20" width="60" height="50" rx="6" fill="#C24A60"/><path fill="#97364A" d="M8-20h22v50H8z"/><g id="lid"><rect x="-35" y="-32" width="70" height="17" rx="5" fill="#97364A"/><path d="M0-33c-26-2-26-24-10-22 8 1 10 12 10 22 0-10 2-21 10-22 16-2 16 20-10 22z" fill="none" stroke="#EBD3A8" stroke-width="6"/><path fill="#EBD3A8" d="M-6-32H6v17H-6z"/></g><path fill="#EBD3A8" d="M-6-15H6v45H-6z"/></g>
+<g id="clock"><rect x="566" y="6" width="150" height="58" rx="29" fill="#1A1430"/><text id="ctime" x="641" y="47" text-anchor="middle" font-size="30" fill="#EBD3A8">17:55</text></g></svg></div>
+      <ol class="caps"><li><i></i><b data-i18n="k.s0t">Праздник в шесть, подарка нет</b><p data-i18n="k.s0p">Магазины далеко, что дарить, непонятно.</p></li><li><i></i><b data-i18n="k.s1t">Отправили из дома</b><p data-i18n="k.s1p">Одна минута, и подарок уже летит.</p></li><li><i></i><b data-i18n="k.s2t">Тимур в восторге</b><p data-i18n="k.s2p">Открыл подарок прямо в чате.</p></li><li><i></i><b data-i18n="k.s3t">Назавтра выбрал сам</b><p data-i18n="k.s3p">Показал QR на кассе и забрал, что хотел.</p></li></ol>
+  </div></div></section>
+  <section class="try" id="try"><div class="wrap try__g">
+      <div class="try__l">
+        <h2 data-i18n="k.tt">Соберите подарок прямо сейчас</h2>
+        <div class="fld"><span id="tA"><span data-i18n="k.t1">Где</span></span><div class="shops" id="tsh" role="radiogroup" aria-labelledby="tA"><button type="button" role="radio" aria-checked="true" data-k="m.k2" data-c="#8A5A2B"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h20v9a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7zM25 15h2a4 4 0 0 1 0 8h-2M11 8c-2-2 2-3 0-5M18 8c-2-2 2-3 0-5"/></svg><span data-i18n="m.k2">Кофейня</span></button><button type="button" role="radio" aria-checked="false" data-k="m.k0" data-c="#C24A60"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="24" r="6"/><circle cx="25" cy="24" r="6"/><path d="M12 19L24 3M22 19L10 3"/></svg><span data-i18n="m.k0">Салон красоты</span></button><button type="button" role="radio" aria-checked="false" data-k="m.k1" data-c="#5B4A8E"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="28" height="18" rx="3"/><path d="M3 12L30 4M9 10l4 3M18 7l4 3M14 18l7 3.500-7 3.500z"/></svg><span data-i18n="m.k1">Кинотеатр</span></button><button type="button" role="radio" aria-checked="false" data-k="m.k3" data-c="#2E7D5E"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17h12M8 9v16M4 12v10M26 9v16M30 12v10"/></svg><span data-i18n="m.k3">Фитнес-клуб</span></button><button type="button" role="radio" aria-checked="false" data-k="m.k6" data-c="#97364A"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8c-4-3-9-3-13-2v20c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2zM17 8v20"/></svg><span data-i18n="m.k6">Книжный</span></button><button type="button" role="radio" aria-checked="false" data-k="m.k7" data-c="#2F6483"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="22" height="16" rx="2"/><path d="M2 27h30"/></svg><span data-i18n="m.k7">Электроника</span></button></div></div>
+        <div class="fld"><span id="tB"><span data-i18n="k.t2">Сколько</span></span><div class="chips" id="tsm" role="radiogroup" aria-labelledby="tB"><button type="button" role="radio" aria-checked="false" data-v="50000">50 000</button><button type="button" role="radio" aria-checked="false" data-v="100000">100 000</button><button type="button" role="radio" aria-checked="true" data-v="200000">200 000</button><button type="button" role="radio" aria-checked="false" data-v="500000">500 000</button></div></div>
+        <div class="fld"><span id="tC"><span data-i18n="k.t3">Что сказать</span></span><div class="chips" id="twi" role="radiogroup" aria-labelledby="tC"><button type="button" role="radio" aria-checked="true" data-k="k.w0"><span data-i18n="k.w0">С днём рождения!</span></button><button type="button" role="radio" aria-checked="false" data-k="k.w1"><span data-i18n="k.w1">Спасибо тебе!</span></button><button type="button" role="radio" aria-checked="false" data-k="k.w2"><span data-i18n="k.w2">Просто так, для настроения</span></button></div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- JOURNEY -->
-  <section class="section journey" id="journey">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-i18n="j.eyebrow">Путь подарка</p>
-        <h2 data-i18n="j.title" data-split>От каталога до друга за пять шагов</h2>
-        <p class="lead" data-i18n="j.lead" data-reveal>Бот присылает уведомления, а покупка и хранение подарков проходят в мини-приложении.</p>
-      </header>
-
-      <div class="journey__grid">
-        <div class="journey__phone" aria-hidden="true">
-          <div class="journey__sticky">
-            <div class="phone"><div class="screen" id="storyScreen">
-              <!-- 1: catalog -->
-              <div class="scr is-active">
-                <div class="app-head"><span data-i18n="ui.catalog">Каталог</span><span class="app-count">MVP</span></div>
-                <div class="tabs"><span class="is-on" data-i18n="ui.tabCerts">Сертификаты</span><span data-i18n="ui.tabAnim">Анимации</span></div>
-                <div class="tiles">
-                  <div class="tile"><i class="art-1"></i><b data-i18n="ui.books">Книги</b><small class="mono">200 000</small></div>
-                  <div class="tile"><i class="art-2"></i><b data-i18n="ui.flowers">Цветы</b><small class="mono">150 000</small></div>
-                  <div class="tile"><i class="art-3"></i><b data-i18n="ui.coffee">Кофейня</b><small class="mono" data-i18n="ui.from">от 50 000</small></div>
-                  <div class="tile"><i class="art-4"></i><b data-i18n="ui.anor">«Анор»</b><small data-i18n="ui.animation">Анимация</small></div>
-                </div>
-              </div>
-              <!-- 2: payment -->
-              <div class="scr">
-                <div class="app-head"><span data-i18n="ui.pay">Оплата</span></div>
-                <div class="order"><span data-i18n="ui.certBooks">Сертификат · Книги</span><b>200 000 <span data-i18n="cur">сум</span></b></div>
-                <div class="label-sm" data-i18n="ui.method">Способ оплаты</div>
-                <div class="payopt is-on"><span class="radio"></span>Click</div>
-                <div class="payopt"><span class="radio"></span>Payme</div>
-                <div class="app-btn" data-i18n="ui.payBtn">Оплатить</div>
-              </div>
-              <!-- 3: my gifts -->
-              <div class="scr">
-                <div class="toast"><span class="toast__ico"></span><span><b data-i18n="ui.bot">Бот Tuhfa</b><small data-i18n="ui.botMsg">Оплата прошла. Подарок уже в «Моих подарках»</small></span></div>
-                <div class="app-head"><span data-i18n="ui.mygifts">Мои подарки</span></div>
-                <div class="rows">
-                  <div class="gift-row is-new"><span class="gi gi--cert"></span><span class="gift-row__txt"><b data-i18n="ui.certBooks">Сертификат · Книги</b><small class="mono">200 000 <span data-i18n="cur">сум</span></small></span><span class="pill pill--new" data-i18n="ui.stNew">Новый</span></div>
-                  <div class="gift-row"><span class="gi gi--anim"></span><span class="gift-row__txt"><b data-i18n="ui.anorGift">Подарок «Анор»</b><small data-i18n="ui.animation">Анимация</small></span><span class="pill pill--sky" data-i18n="ui.stOpened">Открыт</span></div>
-                </div>
-              </div>
-              <!-- 4: forward -->
-              <div class="scr">
-                <div class="app-head"><span data-i18n="ui.sendTo">Кому отправить?</span></div>
-                <div class="contacts">
-                  <div class="contact is-on"><span class="ava a1" data-i18n="ui.c1i">А</span><span data-i18n="ui.c1">Азиза</span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-                  <div class="contact"><span class="ava a2" data-i18n="ui.c2i">Т</span><span data-i18n="ui.c2">Тимур</span></div>
-                  <div class="contact"><span class="ava a3" data-i18n="ui.c3i">М</span><span data-i18n="ui.c3">Мадина</span></div>
-                </div>
-                <div class="label-sm" data-i18n="ui.history">История</div>
-                <div class="gift-row is-muted"><span class="gi gi--cert"></span><span class="gift-row__txt"><b data-i18n="ui.certBooks">Сертификат · Книги</b><small data-i18n="ui.toAziza">Для Азизы</small></span><span class="pill pill--muted" data-i18n="ui.stSent">Переслан</span></div>
-                <div class="app-btn" data-i18n="ui.fwdBtn">Переслать</div>
-              </div>
-              <!-- 5: QR -->
-              <div class="scr">
-                <div class="app-head"><span data-i18n="ui.certBooks">Сертификат · Книги</span></div>
-                <div class="bigqr"><div class="qr" data-qr="3"></div></div>
-                <p class="scr-note" data-i18n="ui.showQr">Покажите QR-код на кассе</p>
-                <p class="valid mono" data-i18n="ui.validFull">Действует до 31.12.2026</p>
-                <div class="gift-row"><span class="gi gi--anim"></span><span class="gift-row__txt"><b data-i18n="ui.anorGift">Подарок «Анор»</b><small data-i18n="ui.noShop">Открывается в приложении</small></span><span class="pill pill--sky" data-i18n="ui.stOpened">Открыт</span></div>
-              </div>
-            </div></div>
-            <div class="jdots"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
-          </div>
+      <div class="try__r"><div class="mob" id="tm" data-v="1">
+          <div class="mv mv1"><p data-i18n="k.ch2">Чат с другом</p><div class="msg m1 w-v">С днём рождения!</div><div class="msg m2"><div class="gf"><i></i><i></i><span class="bow"><i></i><i></i></span><span class="gf__l"><span class="logo__mark"></span>tuhfa</span><small data-i18n="k.gc">Подарочный сертификат</small><b><span class="am-v">200 000</span> <span data-i18n="cur">сум</span></b></div></div><div class="msg m3"><span data-i18n="m.g3">Ого, спасибо!</span></div></div>
+          <div class="mv mv2 mvo"><p data-i18n="k.o">Так подарок видит друг</p><div class="giftbox" id="heroBox"><span class="giftbox__glow"></span><span class="giftbox__inside"><div class="gc gc--in"><small class="sh-v">Кофейня</small><b><span class="am-v">200 000</span> <span data-i18n="cur">сум</span></b></div></span><span class="giftbox__body"><i class="rib rib--v"></i><i class="rib rib--h"></i></span><span class="giftbox__lid"><i class="rib rib--v"></i><span class="bow"><i></i><i></i></span></span></div></div>
         </div>
-
-        <ol class="steps">
-          <li class="step is-active"><span class="step__n">01</span><h3 data-i18n="j.s1t">Выберите подарок</h3><p data-i18n="j.s1p">Каталог сертификатов и анимационных подарков открывается в мини-приложении внутри Telegram.</p></li>
-          <li class="step"><span class="step__n">02</span><h3 data-i18n="j.s2t">Оплатите через Click или Payme</h3><p data-i18n="j.s2p">Два самых привычных способа оплаты в Узбекистане.</p></li>
-          <li class="step"><span class="step__n">03</span><h3 data-i18n="j.s3t">Получите в «Мои подарки»</h3><p data-i18n="j.s3p">После оплаты подарок появляется в вашем разделе, а бот присылает уведомление.</p></li>
-          <li class="step"><span class="step__n">04</span><h3 data-i18n="j.s4t">Оставьте себе или перешлите</h3><p data-i18n="j.s4p">Перешлите подарок другу через Telegram. У друга появится подарок, а у вас останется запись с пометкой «переслан».</p></li>
-          <li class="step"><span class="step__n">05</span><h3 data-i18n="j.s5t">Откройте или погасите</h3><p data-i18n="j.s5p">Анимационный подарок открывается прямо в приложении. Сертификат погашается по QR-коду в магазине партнёра.</p></li>
-        </ol>
+        <button type="button" class="btn btn--primary btn--lg" id="tgo"></button>
+        <p class="vis" aria-live="polite" id="tst"></p>
       </div>
-    </div>
-  </section>
-
-  <!-- RECIPIENT -->
-  <section class="section rcp" id="recipient">
-    <div class="wrap rcp__grid">
-      <div class="rcp__copy">
-        <p class="eyebrow" data-i18n="rc.eyebrow">Получателям</p>
-        <h2 data-i18n="rc.title" data-split>Вам подарили подарок?</h2>
-        <p class="lead" data-i18n="rc.lead">Подарок приходит через Telegram. Вот что с ним делать.</p>
-        <ol class="rcp__steps">
-          <li data-reveal><span class="rcp__n">1</span><div><h3 data-i18n="rc.s1t">Откройте сообщение с подарком</h3><p data-i18n="rc.s1p">Друг пересылает подарок через Telegram. Откройте его, и бот Tuhfa покажет, что вам подарили.</p></div></li>
-          <li data-reveal><span class="rcp__n">2</span><div><h3 data-i18n="rc.s2t">Подарок сохранится у вас</h3><p data-i18n="rc.s2p">В разделе «Мои подарки» появится ваша запись с правом воспользоваться подарком.</p></div></li>
-          <li data-reveal><span class="rcp__n">3</span><div><h3 data-i18n="rc.s3t">Откройте или погасите</h3>
-            <div class="rcp__split">
-              <div><b data-i18n="rc.animT">Анимационный подарок</b><p data-i18n="rc.animP">Анимация откроется при первом просмотре, подарок останется в коллекции.</p></div>
-              <div><b data-i18n="rc.certT">Сертификат</b><p data-i18n="rc.certP">Покажите QR-код на кассе магазина-партнёра до окончания срока действия.</p></div>
-            </div></div></li>
-        </ol>
-      </div>
-      <div class="rcp__visual" aria-hidden="true">
-        <div class="chat">
-          <div class="chat__head"><span class="chat__ava" data-i18n="ui.c1i">А</span><span><b data-i18n="ui.c1">Азиза</b><small data-i18n="rc.online">в сети</small></span></div>
-          <div class="chat__msg"><span data-i18n="rc.msg">С днём рождения! Это тебе небольшой подарок</span><span class="chat__time">14:32</span></div>
-          <div class="chat__gift">
-            <div class="chat__gift-top"><span class="gi gi--cert"></span><span><b data-i18n="ui.certBooks">Сертификат · Книги</b><small class="mono">200 000 <span data-i18n="cur">сум</span> · 31.12.2026</small></span></div>
-            <span class="chat__btn" data-i18n="rc.open">Открыть подарок</span>
-          </div>
-          <div class="chat__note" data-i18n="rc.saved">Подарок сохранён в «Моих подарках»</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REDEEM -->
-  <section class="section redeem" id="redeem">
-    <div class="wrap redeem__grid">
-      <div class="redeem__copy">
-        <p class="eyebrow" data-i18n="r.eyebrow">Погашение сертификата</p>
-        <h2 data-i18n="r.title" data-split>Один QR-код. Одно погашение.</h2>
-        <p class="lead" data-i18n="r.lead">Откройте сертификат в «Моих подарках» и покажите QR-код на кассе. Магазин отсканирует его, и сертификат будет погашен.</p>
-        <ol class="rsteps">
-          <li><span class="rsteps__n">01</span><span data-i18n="r.s1">Откройте сертификат в «Моих подарках»</span></li>
-          <li><span class="rsteps__n">02</span><span data-i18n="r.s2">Покажите QR-код на кассе магазина</span></li>
-          <li><span class="rsteps__n">03</span><span data-i18n="r.s3">Магазин сканирует код, погашение подтверждено</span></li>
-          <li class="is-bad"><span class="rsteps__n">04</span><span data-i18n="r.s4">Повторно использовать сертификат нельзя</span></li>
-        </ol>
-      </div>
-      <div class="redeem__stage">
-        <div class="scanner" id="scanner">
-          <span class="scanner__label mono"><i></i><span data-i18n="r.cam">Касса магазина</span></span>
-          <div class="scanner__frame"><i></i><i></i><i></i><i></i></div>
-          <div class="rcert">
-            <div class="rcert__top"><span data-i18n="cert.shop">Книжная лавка</span><span data-i18n="cert.tag">Сертификат</span></div>
-            <div class="qr" data-qr="5"></div>
-            <div class="rcert__amt">200 000 <span data-i18n="cur">сум</span></div>
-          </div>
-          <span class="laser"></span>
-          <span class="flash flash--ok"></span>
-          <span class="flash flash--bad"></span>
-          <span class="stamp" data-i18n="r.stamp">Погашен</span>
-          <div class="result result--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="r.ok">Сертификат погашен</span></div>
-          <div class="result result--bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i18n="r.bad">Уже погашен. Повторно нельзя</span></div>
-        </div>
-        <ul class="rnotes">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="12" rx="3"/><path d="M9 3h9a3 3 0 0 1 3 3v9"/></svg><span data-i18n="r.n1">Сертификат действует в магазине партнёра, который его выпустил.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="r.n2">Сертификат с истёкшим сроком действия погасить нельзя.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- RULES -->
-  <section class="section rules" id="rules">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-i18n="s.eyebrow">Правила сервиса</p>
-        <h2 data-i18n="s.title" data-split>Правила, которые защищают всех</h2>
-      </header>
-      <div class="stats">
-        <div class="stat" data-reveal><div class="stat__v"><span data-count="24">24</span>/7</div><p data-i18n="s.1">Бот и сервис доступны круглосуточно</p></div>
-        <div class="stat" data-reveal><div class="stat__v"><span data-count="100">100</span>%</div><p data-i18n="s.2">сертификатов проходят модерацию до публикации</p></div>
-        <div class="stat" data-reveal><div class="stat__v">1</div><p data-i18n="s.3">QR-код погашается только один раз</p></div>
-        <div class="stat" data-reveal><div class="stat__v"><span data-count="2">2</span></div><p data-i18n="s.4">языка интерфейса: узбекский и русский</p></div>
-      </div>
-      <div class="guard" data-reveal>
-        <span class="guard__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-        <div><h3 data-i18n="s.gt">Купленный сертификат остаётся действительным</h3><p data-i18n="s.gp">Если продажи магазина приостановлены, уже купленные и не погашенные сертификаты не отзываются. Ограничение касается только новых продаж.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section faq" id="faq">
-    <div class="wrap faq__grid">
-      <header class="faq__head">
-        <p class="eyebrow" data-i18n="f.eyebrow">Вопросы</p>
-        <h2 data-i18n="f.title" data-split>Частые вопросы</h2>
-        <p class="lead" data-i18n="f.lead">Коротко о главном перед первой покупкой.</p>
-      </header>
-      <div class="faq__list">
-        <div class="qa is-open"><button type="button" class="qa__q" id="q1" aria-expanded="true" aria-controls="a1"><span data-i18n="f.q1">Как отправить подарок другу?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a1" role="region" aria-labelledby="q1"><div><p data-i18n="f.a1">Откройте подарок в разделе «Мои подарки» и перешлите его другу через Telegram. Подарок сразу появится у получателя.</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q2" aria-expanded="false" aria-controls="a2"><span data-i18n="f.q2">Можно ли пользоваться подарком после пересылки?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a2" role="region" aria-labelledby="q2"><div><p data-i18n="f.a2">Нет. Право на подарок переходит к получателю, а у вас остаётся запись в истории с пометкой «переслан».</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q3" aria-expanded="false" aria-controls="a3"><span data-i18n="f.q3">Что будет, если срок сертификата истёк?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a3" role="region" aria-labelledby="q3"><div><p data-i18n="f.a3">Сертификат с истёкшим сроком погасить нельзя. Срок действия указан в карточке сертификата, проверьте его перед покупкой.</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q4" aria-expanded="false" aria-controls="a4"><span data-i18n="f.q4">Можно ли вернуть деньги за подарок?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a4" role="region" aria-labelledby="q4"><div><p data-i18n="f.a4">В текущей версии сервиса покупка окончательная: возврат и отмена оплаченного заказа не предусмотрены.</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q5" aria-expanded="false" aria-controls="a5"><span data-i18n="f.q5">Нужно ли идти в магазин с анимационным подарком?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a5" role="region" aria-labelledby="q5"><div><p data-i18n="f.a5">Нет. Анимационный подарок открывается прямо в приложении и остаётся в вашей коллекции.</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q6" aria-expanded="false" aria-controls="a6"><span data-i18n="f.q6">Где можно погасить сертификат?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a6" role="region" aria-labelledby="q6"><div><p data-i18n="f.a6">В магазине партнёра, который выпустил сертификат. Покажите QR-код на кассе, и сотрудник его отсканирует.</p></div></div></div>
-        <div class="qa"><button type="button" class="qa__q" id="q7" aria-expanded="false" aria-controls="a7"><span data-i18n="f.q7">На каких языках работает сервис?</span><i class="qa__icon" aria-hidden="true"></i></button><div class="qa__a" id="a7" role="region" aria-labelledby="q7"><div><p data-i18n="f.a7">На узбекском и русском. Язык можно сменить в любой момент.</p></div></div></div>
-      </div>
-    </div>
-  </section>
-
+  </div></section>
+  <section class="app6" id="app"><div class="wrap app6__g">
+      <div><h2 data-i18n="k.at">А вот так это в Telegram</h2>
+        <ol class="ste"><li><button type="button" data-n="0" aria-pressed="true"><i></i><b data-i18n="j.s1t">Выберите партнёра и номинал</b></button></li><li><button type="button" data-n="1" aria-pressed="false"><i></i><b data-i18n="j.s2t">Укажите получателя и поздравление</b></button></li><li><button type="button" data-n="2" aria-pressed="false"><i></i><b data-i18n="j.s3t">Оплатите подарок</b></button></li><li><button type="button" data-n="3" aria-pressed="false"><i></i><b data-i18n="j.s4t">Откройте чат и напишите @tuhfaqluz_bot</b></button></li><li><button type="button" data-n="4" aria-pressed="false"><i></i><b data-i18n="j.s5t">Выберите оплаченный подарок</b></button></li><li><button type="button" data-n="5" aria-pressed="false"><i></i><b data-i18n="j.s6t">Готово, подарок уже в чате</b></button></li></ol></div>
+      <div class="app6__p"><div class="clip"><video class="scr is-active" data-src="video/scr-1.mp4" poster="video/scr-1.jpg" muted playsinline preload="none" aria-label="Выберите партнёра и номинал"></video><video class="scr" data-src="video/scr-2.mp4" poster="video/scr-2.jpg" muted playsinline preload="none" aria-label="Укажите получателя и поздравление"></video><video class="scr" data-src="video/scr-3.mp4" poster="video/scr-3.jpg" muted playsinline preload="none" aria-label="Оплатите подарок"></video><video class="scr" data-src="video/scr-4.mp4" poster="video/scr-4.jpg" muted playsinline preload="none" aria-label="Откройте чат и напишите @tuhfaqluz_bot"></video><video class="scr" data-src="video/scr-5.mp4" poster="video/scr-5.jpg" muted playsinline preload="none" aria-label="Выберите оплаченный подарок"></video><video class="scr" data-src="video/scr-6.mp4" poster="video/scr-6.jpg" muted playsinline preload="none" aria-label="Готово, подарок уже в чате"></video></div></div>
+  </div></section>
+  <section class="fq" id="faq"><div class="wrap fq__g"><h2 data-i18n="k.fq">Коротко о важном</h2><div class="mqa"><details name="fq" open><summary><span data-i18n="k.q0">Мне подарили. Что делать?</span></summary><p data-i18n="k.a0">Нажмите «Открыть подарок» в сообщении. В магазине покажите QR-код на кассе.</p></details><details name="fq"><summary><span data-i18n="k.q1">Можно потратить частями?</span></summary><p data-i18n="k.a1">Нет, вся сумма тратится за одну покупку. Зато сертификат бессрочный.</p></details><details name="fq"><summary><span data-i18n="k.q2">Можно вернуть деньги?</span></summary><p data-i18n="k.a2">Нет, купленный подарок не возвращается. Проверьте магазин и сумму перед оплатой.</p></details></div></div></section>
   <!-- CTA -->
   <section class="cta cta--tight" id="cta">
     <div class="wrap">
@@ -1194,10 +1225,9 @@ p{margin:0}
         <span class="cta__rib cta__rib--h" aria-hidden="true"></span>
         <span class="cta__bow" aria-hidden="true"><span class="bow"><i></i><i></i></span></span>
         <div class="cta__content">
-          <h2 data-i18n="c.title" data-split>Подарите что-нибудь приятное сегодня</h2>
-          <p class="lead" data-i18n="c.lead">Откройте бота, выберите подарок и отправьте его другу за пару минут.</p>
+          <h2 data-i18n="k.ct" data-split>Кому подарите сегодня?</h2>
           <div class="cta__actions">
-            <a class="btn btn--primary btn--lg magnetic" data-bot href="https://t.me/" target="_blank" rel="noopener"><span data-i18n="nav.cta">Открыть бота</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--primary btn--lg magnetic" data-bot href="https://t.me/tuhfaqluz_bot" target="_blank" rel="noopener"><span data-i18n="nav.cta">Открыть бота</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1222,11 +1252,11 @@ p{margin:0}
       <a class="logo" href="#top" aria-label="Tuhfa"><span class="logo__mark"></span><span>tuhfa</span></a>
       <p data-i18n="ft.desc">Сервис виртуальных подарков в Telegram для Узбекистана.</p>
     </div>
-    <nav class="foot__col" aria-label="Покупателям"><b data-i18n="ft.buyers">Покупателям</b><a class="ulink" href="#gifts" data-i18n="nav.gifts">Подарки</a><a class="ulink" href="#journey" data-i18n="nav.how">Как это работает</a><a class="ulink" href="#recipient" data-i18n="rc.eyebrow">Получателям</a><a class="ulink" href="#faq" data-i18n="nav.faq">Вопросы</a></nav>
-    <nav class="foot__col" aria-label="Партнёрам"><b data-i18n="nav.partners">Партнёрам</b><a class="ulink" href="partners.html#connect" data-i18n="ft.connect">Подключение</a><a class="ulink" href="partners.html#rules" data-i18n="pp.navRules">Правила</a><a class="ulink" href="partners.html#apply" data-i18n="pp.apply">Подать заявку</a></nav>
+    <nav class="foot__col" aria-label="Покупателям"><b data-i18n="ft.buyers">Покупателям</b><a class="ulink" href="#try" data-i18n="nav.gifts">Подарки</a><a class="ulink" href="#app" data-i18n="nav.how">Как это работает</a><a class="ulink" href="#faq" data-i18n="rc.eyebrow">Получателям</a><a class="ulink" href="#faq" data-i18n="nav.faq">Вопросы</a></nav>
+    <nav class="foot__col" aria-label="Партнёрам"><b data-i18n="nav.partners">Партнёрам</b><a class="ulink" href="partners.html#how" data-i18n="ft.connect">Подключение</a><a class="ulink" href="partners.html#money" data-i18n="pp.navRules">Правила</a><a class="ulink" href="partners.html#apply" data-i18n="pp.apply">Подать заявку</a></nav>
     <div class="foot__col"><b data-i18n="ft.pay">Оплата</b><span>Click</span><span>Payme</span></div>
   </div>
-  <div class="wrap foot__bottom"><span>© 2026 Tuhfa</span><span>O‘zbekcha · Русский</span></div>
+  <div class="wrap foot__bottom"><span>© 2026 Tuhfa</span><span>Özbekça · Русский</span></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1237,8 +1267,8 @@ p{margin:0}
   'use strict';
 
   /* ---------- Настройки: ссылки на бота ---------- */
-  var BOT_URL = 'https://t.me/';          // замените на ссылку бота, например https://t.me/your_bot
-  var PARTNER_URL = 'https://t.me/';      // например https://t.me/your_bot?start=partner
+  var BOT_URL = 'https://t.me/tuhfaqluz_bot';
+  var PARTNER_URL = 'https://t.me/tuhfaqluz_bot';
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1305,37 +1335,91 @@ p{margin:0}
   $$('.steps .step').forEach(function (step, i) {
     if (!storyScreens[i]) return;
     var holder = document.createElement('div'); holder.className = 'step__phone'; holder.setAttribute('aria-hidden', 'true');
-    var phone = document.createElement('div'); phone.className = 'phone phone--mini';
-    var screen = document.createElement('div'); screen.className = 'screen';
-    var clone = storyScreens[i].cloneNode(true); clone.classList.add('is-active');
-    screen.appendChild(clone); phone.appendChild(screen); holder.appendChild(phone);
+    var clip = document.createElement('div'); clip.className = 'clip';
+    var clone = storyScreens[i].cloneNode(true); clone.classList.add('is-active'); clone.preload = 'none';
+    clip.appendChild(clone); holder.appendChild(clip);
     step.insertBefore(holder, step.firstChild);
   });
 
   /* ---------- Тексты: русский в разметке, узбекский здесь ---------- */
   var UZ = {
-    'nav.gifts': 'Sovg‘alar',
-    'nav.how': 'Qanday ishlaydi',
-    'nav.redeem': 'Ishlatish',
+    'k.go': 'Telegramda sovğa qiliş',
+    'k.h1': 'Sovğa <em class="ikat-text">bir daqiqada</em> çatning özida',
+    'k.lead': 'Nima sovğa qilişni bilmayapsizmi? Telegramda sertifikat yuboring, döstingiz xohlaganini özi tanlaydi.',
+    'k.c2': 'Şu yerda sinaş',
+    'k.f0': 'Ustama 0 söm',
+    'k.f0s': 'faqat sovğa summasini tölaysiz',
+    'k.f1': 'Muddatsiz',
+    'k.f1s': 'döstingiz istagan payt işlatadi',
+    'k.f2': 'Click va Payme',
+    'k.f2s': 'odatdagidek tölov',
+    'k.ch': 'Temur',
+    'k.m0': 'Bugun bayram qilyapman!',
+    'k.m1': 'Tuğilgan kuning bilan!',
+    'k.op': 'Sovğani oçiş',
+    'm.g3': 'Voy, rahmat!',
+    'k.gc': 'Sovğa sertifikati',
+    'm.k0': 'Gözallik saloni',
+    'm.k1': 'Kinoteatr',
+    'm.k2': 'Qahvaxona',
+    'm.k3': 'Fitnes-klub',
+    'm.k4': 'Avtoservis',
+    'm.k5': 'Bolalar markazi',
+    'm.k6': 'Kitob dökoni',
+    'm.k7': 'Elektronika',
+    'k.kh': 'Döstingiz özi yoqtirgan joyda işlatadi',
+    'k.how': 'Unutgan bölsangiz ham qutqaradi',
+    'k.s0t': 'Bayram oltida, sovğa yöq',
+    'k.s0p': 'Dökonlar uzoq, nima sovğa qilişni bilmaysiz.',
+    'k.s1t': 'Uydan yubordingiz',
+    'k.s1p': 'Bir daqiqa, va sovğa allaqaçon yölda.',
+    'k.s2t': 'Temur xursand',
+    'k.s2p': 'Sovğani çatning özida oçdi.',
+    'k.s3t': 'Ertasiga özi tanladi',
+    'k.s3p': 'Kassada QR-kodni körsatib, xohlaganini oldi.',
+    'k.tt': 'Sovğani hozir yiğing',
+    'k.t1': 'Qayerda',
+    'k.t2': 'Qança',
+    'k.t3': 'Nima deysiz',
+    'k.w0': 'Tuğilgan kuning bilan!',
+    'k.w1': 'Senga rahmat!',
+    'k.w2': 'Şunçaki, kayfiyat uçun',
+    'k.ch2': 'Döst bilan çat',
+    'k.o': 'Döstingiz sovğani şunday köradi',
+    'k.at': 'Telegramda esa bu şunday',
+    'k.fq': 'Muhimi qisqaça',
+    'k.q0': 'Menga sovğa qilişdi. Nima qilay?',
+    'k.a0': 'Xabardagi «Sovğani oçiş» tugmasini bosing. Dökonda kassaga QR-kodni körsating.',
+    'k.q1': 'Bölib işlatsa böladimi?',
+    'k.a1': 'Yöq, butun summa bitta xaridda işlatiladi. Lekin sertifikat muddatsiz.',
+    'k.q2': 'Pulni qaytarsa böladimi?',
+    'k.a2': 'Yöq, sotib olingan sovğa qaytarilmaydi. Tölovdan oldin dökon va summani tekşiring.',
+    'k.ct': 'Bugun kimga sovğa qilasiz?',
+    'kn.1': 'Bir daqiqada ulguring',
+    'kn.2': 'Sovğangizni yarating',
+    'kn.3': '6 ta oson qadam',
+    'kn.4': 'Halol javoblar',
+    'nav.gifts': 'Sovğalar',
+    'nav.how': 'Qanday işlaydi',
+    'nav.redeem': 'Işlatiş',
     'nav.partners': 'Hamkorlarga',
     'nav.faq': 'Savollar',
-    'nav.cta': 'Botni ochish',
-    'hero.eyebrow': 'Telegramda sovg‘alar · O‘zbekiston',
-    'hero.title': 'Telegramda <em class="ikat-text">quvonch</em> hadya qiling',
-    'hero.lead': 'O‘zbekiston do‘konlarining sovg‘a sertifikatlari va animatsion sovg‘alar. Sovg‘ani tanlang, Click yoki Payme orqali to‘lang va do‘stingizga yuboring. Hammasi Telegram ichida.',
-    'hero.cta1': 'Sovg‘a tanlash',
-    'cur': 'so‘m',
-    'ui.mygifts': 'Mening sovg‘alarim',
+    'nav.cta': 'Botni oçiş',
+    'hero.title': 'Telegramda <em class="ikat-text">quvonç</em> hadya qiling',
+    'hero.lead': 'Özbekiston dökonlarining sovğa sertifikatlari va animatsion sovğalar. Sovğani tanlang, Click yoki Payme orqali tölang va döstingizga yuboring. Hammasi Telegram içida.',
+    'hero.cta1': 'Sovğa tanlaş',
+    'cur': 'söm',
+    'ui.mygifts': 'Mening sovğalarim',
     'ui.certBooks': 'Sertifikat · Kitoblar',
     'ui.certFlowers': 'Sertifikat · Gullar',
-    'ui.anorGift': '«Anor» sovg‘asi',
+    'ui.anorGift': '«Anor» sovğasi',
     'ui.animation': 'Animatsiya',
     'ui.stActive': 'Faol',
-    'ui.stOpened': 'Ochilgan',
+    'ui.stOpened': 'Oçilgan',
     'ui.stSent': 'Yuborilgan',
     'ui.stNew': 'Yangi',
-    'ui.showQr': 'QR-kodni kassada ko‘rsating',
-    'ui.validFull': '31.12.2026 gacha amal qiladi',
+    'ui.showQr': 'QR-kodni kassada körsating',
+    'ui.validFull': '31.12.2026 gaça amal qiladi',
     'ui.catalog': 'Katalog',
     'ui.tabCerts': 'Sertifikatlar',
     'ui.tabAnim': 'Animatsiyalar',
@@ -1344,11 +1428,11 @@ p{margin:0}
     'ui.coffee': 'Qahvaxona',
     'ui.from': '50 000 dan',
     'ui.anor': '«Anor»',
-    'ui.pay': 'To‘lov',
-    'ui.method': 'To‘lov usuli',
-    'ui.payBtn': 'To‘lash',
+    'ui.pay': 'Tölov',
+    'ui.method': 'Tölov usuli',
+    'ui.payBtn': 'Tölaş',
     'ui.bot': 'Tuhfa bot',
-    'ui.botMsg': 'To‘lov o‘tdi. Sovg‘a «Mening sovg‘alarim»da',
+    'ui.botMsg': 'Tölov ötdi. Sovğa «Mening sovğalarim»da',
     'ui.sendTo': 'Kimga yuborasiz?',
     'ui.c1': 'Aziza',
     'ui.c2': 'Temur',
@@ -1357,267 +1441,269 @@ p{margin:0}
     'ui.c2i': 'T',
     'ui.c3i': 'M',
     'ui.history': 'Tarix',
-    'ui.toAziza': 'Aziza uchun',
-    'ui.fwdBtn': 'Yuborish',
-    'ui.noShop': 'Ilovada ochiladi',
-    'cert.shop': 'Kitob do‘koni',
+    'ui.toAziza': 'Aziza uçun',
+    'ui.fwdBtn': 'Yuboriş',
+    'ui.noShop': 'Ilovada oçiladi',
+    'cert.shop': 'Kitob dökoni',
     'cert.tag': 'Sertifikat',
-    'cert.until': '31.12.2026 gacha',
-    'cert.validLabel': 'Amal qilish muddati',
-    'band.1': 'Do‘kon sertifikatlari',
-    'band.2': 'Animatsion sovg‘alar',
+    'cert.until': '31.12.2026 gaça',
+    'cert.validLabel': 'Amal qiliş muddati',
+    'band.1': 'Dökon sertifikatlari',
+    'band.2': 'Animatsion sovğalar',
     'band.3': 'Click va Payme',
     'band.4': 'Kassada QR-kod',
-    'g.eyebrow': 'Nima sovg‘a qilish mumkin',
-    'g.title': 'Boshlanishiga ikki xil sovg‘a',
-    'g.lead': 'Do‘stingiz sevimli do‘konidan sovg‘ani o‘zi tanlashi uchun sertifikat. Yoki darhol quvontiradigan animatsion sovg‘a.',
+    'g.eyebrow': 'Nima sovğa qiliş mumkin',
+    'g.title': 'Boşlanişiga ikki xil sovğa',
+    'g.lead': 'Döstingiz sevimli dökonidan sovğani özi tanlaşi uçun sertifikat. Yoki darhol quvontiradigan animatsion sovğa.',
     'g.pick': 'Nominalni tanlang',
-    'g.custom': 'O‘z summangiz',
-    'g.range': 'Xaridor tanlagan summa',
+    'g.custom': 'Öz summangiz',
+    'g.range': 'Xaridor tanlaydigan summa',
     'g.c1label': 'Hamkor sertifikati',
-    'g.c1title': 'Sovg‘a sertifikati',
-    'g.c1text': 'Hamkor do‘konning qat’iy summadagi yoki xaridor tanlagan summadagi sertifikati. Qabul qiluvchi kassada QR-kodni ko‘rsatadi.',
-    'g.c1b1': 'Amal qilish muddati sertifikatda ko‘rsatilgan',
-    'g.c1b2': 'Faqat bir marta ishlatiladi',
-    'g.c1b3': 'Har bir sertifikat e’lon qilinishidan oldin tekshiriladi',
+    'g.c1title': 'Sovğa sertifikati',
+    'g.c1text': 'Hamkor dökonning qat’iy summadagi yoki xaridor tanlagan summadagi sertifikati. Qabul qiluvçi kassada QR-kodni körsatadi.',
+    'g.c1b1': 'Amal qiliş muddati sertifikatda körsatilgan',
+    'g.c1b2': 'Faqat bir marta işlatiladi',
+    'g.c1b3': 'Har bir sertifikat e’lon qilinişidan oldin tekşirilgan',
     'g.hint': 'Qutini bosing',
-    'g.c2label': 'Do‘konga bormasdan',
-    'g.c2title': 'Animatsion sovg‘a',
-    'g.c2text': 'Ochilish animatsiyasiga ega raqamli sovg‘a. Qabul qiluvchi uni birinchi ko‘rganda animatsiya ijro etiladi, sovg‘a esa uning to‘plamida qoladi.',
-    'g.c2b1': 'To‘g‘ridan-to‘g‘ri Telegramda ochiladi',
-    'g.c2b2': 'O‘zingizga qoldirish yoki yuborish mumkin',
-    'g.c2b3': 'Hech narsani skanerlash shart emas',
-    'j.eyebrow': 'Sovg‘a yo‘li',
-    'j.title': 'Katalogdan do‘stingizgacha besh qadam',
-    'j.lead': 'Bot bildirishnomalar yuboradi, sovg‘alarni xarid qilish va saqlash esa mini-ilovada amalga oshadi.',
-    'j.s1t': 'Sovg‘ani tanlang',
-    'j.s1p': 'Sertifikatlar va animatsion sovg‘alar katalogi Telegram ichidagi mini-ilovada ochiladi.',
-    'j.s2t': 'Click yoki Payme orqali to‘lang',
-    'j.s2p': 'O‘zbekistonda eng ko‘p ishlatiladigan ikki to‘lov usuli.',
-    'j.s3t': '«Mening sovg‘alarim»da oling',
-    'j.s3p': 'To‘lovdan so‘ng sovg‘a bo‘limingizda paydo bo‘ladi, bot esa bildirishnoma yuboradi.',
-    'j.s4t': 'O‘zingizga qoldiring yoki yuboring',
-    'j.s4p': 'Sovg‘ani Telegram orqali do‘stingizga yuboring. Do‘stingizda sovg‘a paydo bo‘ladi, sizda esa «yuborilgan» belgili yozuv qoladi.',
-    'j.s5t': 'Oching yoki ishlating',
-    'j.s5p': 'Animatsion sovg‘a ilovaning o‘zida ochiladi. Sertifikat hamkor do‘konida QR-kod orqali ishlatiladi.',
-    'r.eyebrow': 'Sertifikatni ishlatish',
-    'r.title': 'Bitta QR-kod. Bir marta ishlatish.',
-    'r.lead': 'Sertifikatni «Mening sovg‘alarim»da oching va kassada QR-kodni ko‘rsating. Do‘kon uni skanerlaydi va sertifikat ishlatiladi.',
-    'r.s1': 'Sertifikatni «Mening sovg‘alarim»da oching',
-    'r.s2': 'Do‘kon kassasida QR-kodni ko‘rsating',
-    'r.s3': 'Do‘kon kodni skanerlaydi, ishlatish tasdiqlanadi',
-    'r.s4': 'Sertifikatni qayta ishlatib bo‘lmaydi',
-    'r.cam': 'Do‘kon kassasi',
-    'r.stamp': 'Ishlatildi',
-    'r.ok': 'Sertifikat ishlatildi',
-    'r.bad': 'Allaqachon ishlatilgan. Qayta mumkin emas',
-    'r.n1': 'Sertifikat uni chiqargan hamkor do‘konida amal qiladi.',
-    'r.n2': 'Amal qilish muddati o‘tgan sertifikatni ishlatib bo‘lmaydi.',
-    'p.eyebrow': 'Ulanish',
-    'p.title': 'Ulanish qanday o‘tadi',
-    'p.lead': 'Soddalashtirilgan BPMN-sxema: har bir qadamni kim bajaradi, qaror qayerda qabul qilinadi va jarayon qanday yakunlanadi.',
-    'p.cta': 'Hamkor bo‘lish',
+    'g.c2label': 'Dökonga bormasdan',
+    'g.c2title': 'Animatsion sovğa',
+    'g.c2text': 'Oçiliş animatsiyasiga ega raqamli sovğa. Qabul qiluvçi uni birinçi körganda animatsiya ijro etiladi, sovğa esa uning töplamida qoladi.',
+    'g.c2b1': 'Töğridan-töğri Telegramda oçiladi',
+    'g.c2b2': 'Özingizda qoldirişingiz yoki yuborişingiz mumkin',
+    'g.c2b3': 'Heç narsani skanerlaş şart emas',
+    'j.eyebrow': 'Sovğa yöli',
+    'j.title': 'Katalogdan döstingizgaça olti qadamda',
+    'j.s1t': 'Hamkor va nominalni tanlang',
+    'j.s1p': 'Mini-ilova katalogidan dökonni toping va sertifikat summasini belgilang.',
+    'j.s2t': 'Qabul qiluvçi va tabrikni körsating',
+    'j.s2p': 'Ismini va bir-ikki iliq söz yozing yoki tayyor tabrikni tanlang.',
+    'j.s3t': 'Sovğa uçun tölang',
+    'j.s3p': 'Click yoki Payme orqali. Siz faqat nominalni tölaysiz, xizmat haqi olinmaydi.',
+    'j.s4t': 'Çatni oçing va @tuhfaqluz_bot deb yozing',
+    'j.s4p': 'Döstingiz bilan oddiy çatda, bevosita xabar satrida.',
+    'j.s5t': 'Tölangan sovğani tanlang',
+    'j.s5p': 'Sovğalaringiz röyxati klaviaturaning tepasida çiqadi. Keraklisini bosing.',
+    'j.s6t': 'Tayyor, sovğa allaqaçon çatda',
+    'j.s6p': 'Döstingiz tabrikni köradi va «Sovğani oçiş» tugmasini bosadi.',
+    'j.lead': 'Siz sovğani mini-ilovada sotib olib, oddiy çatda yuborasiz. Telegramda şunday körinadi.',
+    'r.eyebrow': 'Sertifikatni işlatiş',
+    'r.title': 'Bitta QR-kod. Bir marta işlatiş.',
+    'r.lead': 'Sertifikatni «Mening sovğalarim»da oçing va kassada QR-kodni körsating. Dökon uni skanerlaydi va sertifikat işlatiladi.',
+    'r.s1': 'Sertifikatni «Mening sovğalarim»da oçing',
+    'r.s2': 'Dökon kassasida QR-kodni körsating',
+    'r.s3': 'Dökon kodni skanerlaydi, işlatiş tasdiqlanadi',
+    'r.s4': 'Sertifikatni qayta işlatib bölmaydi',
+    'r.cam': 'Dökon kassasi',
+    'r.stamp': 'Işlatildi',
+    'r.ok': 'Sertifikat işlatildi',
+    'r.bad': 'Allaqaçon işlatilgan. Qayta mumkin emas',
+    'r.n1': 'Sertifikat uni çiqargan hamkor dökonida amal qiladi.',
+    'r.n2': 'Amal qiliş muddati ötgan sertifikatni işlatib bölmaydi.',
+    'p.eyebrow': 'Ulaniş',
+    'p.title': 'Ulaniş qanday ötadi',
+    'p.lead': 'Soddalaştirilgan BPMN-sxema: har bir qadamni kim bajaradi, qaror qayerda qabul qilinadi va jarayon qanday yakunlanadi.',
+    'p.cta': 'Hamkor böliş',
     'p.formTitle': 'Yangi sertifikat',
-    'p.fShop': 'Do‘kon',
+    'p.fShop': 'Dökon',
     'p.fAmount': 'Summa',
     'p.fFixed': 'Qat’iy',
     'p.fChoice': 'Xaridor tanlovi',
     'p.fDesc': 'Tavsif',
-    'p.fDescV': 'Kitoblar, kanselyariya va sovg‘a qadoqlari',
-    'p.fValid': 'Amal qilish muddati',
-    'p.formNote': 'Sertifikatni tekshiruvsiz e’lon qilib bo‘lmaydi',
+    'p.fDescV': 'Kitoblar, kanselyariya va sovğa qadoqlari',
+    'p.fValid': 'Amal qiliş muddati',
+    'p.formNote': 'Sertifikatni tekşiruvsiz e’lon qilib bölmaydi',
     's.eyebrow': 'Servis qoidalari',
-    's.title': 'Hammani himoya qiladigan qoidalar',
-    's.1': 'Bot va servis kecha-kunduz ishlaydi',
-    's.2': 'sertifikatlar e’lon qilinishidan oldin moderatsiyadan o‘tadi',
-    's.3': 'Har bir QR-kod faqat bir marta ishlatiladi',
-    's.4': 'interfeys tili: o‘zbek va rus',
-    's.gt': 'Sotib olingan sertifikat amal qilishda davom etadi',
-    's.gp': 'Do‘kon savdosi to‘xtatilsa ham, sotib olingan va hali ishlatilmagan sertifikatlar bekor qilinmaydi. Cheklov faqat yangi savdolarga tegishli.',
+    's.title': 'Barçani himoya qiladigan qoidalar',
+    's.1': 'Bot va servis keça-kunduz işlaydi',
+    's.2': 'sertifikatlar e’lon qilinişidan oldin moderatsiyadan ötadi',
+    's.3': 'Har bir QR-kod faqat bir marta işlatiladi',
+    's.4': 'interfeys tili: özbek va rus',
+    's.gt': 'Sotib olingan sertifikat öz kuçida qoladi',
+    's.gp': 'Dökon savdosi töxtatilsa ham, sotib olingan va hali işlatilmagan sertifikatlar bekor qilinmaydi. Çeklov faqat yangi savdolarga tegişli.',
     'f.eyebrow': 'Savollar',
-    'f.title': 'Ko‘p beriladigan savollar',
-    'f.lead': 'Birinchi xariddan oldin eng muhimlari.',
-    'f.q1': 'Sovg‘ani do‘stimga qanday yuboraman?',
-    'f.a1': '«Mening sovg‘alarim» bo‘limida sovg‘ani oching va uni Telegram orqali do‘stingizga yuboring. Sovg‘a darhol qabul qiluvchida paydo bo‘ladi.',
-    'f.q2': 'Yuborganimdan keyin sovg‘adan foydalana olamanmi?',
-    'f.a2': 'Yo‘q. Sovg‘aga bo‘lgan huquq qabul qiluvchiga o‘tadi, sizda esa tarixda «yuborilgan» belgili yozuv qoladi.',
-    'f.q3': 'Sertifikat muddati o‘tib ketsa nima bo‘ladi?',
-    'f.a3': 'Muddati o‘tgan sertifikatni ishlatib bo‘lmaydi. Amal qilish muddati sertifikat kartasida ko‘rsatilgan, xariddan oldin tekshiring.',
-    'f.q4': 'Sovg‘a uchun pulni qaytarish mumkinmi?',
-    'f.a4': 'Servisning joriy versiyasida xarid yakuniy hisoblanadi: to‘langan buyurtmani qaytarish yoki bekor qilish ko‘zda tutilmagan.',
-    'f.q5': 'Animatsion sovg‘a bilan do‘konga borish kerakmi?',
-    'f.a5': 'Yo‘q. Animatsion sovg‘a ilovaning o‘zida ochiladi va to‘plamingizda qoladi.',
-    'f.q6': 'Sertifikatni qayerda ishlatish mumkin?',
-    'f.a6': 'Sertifikatni chiqargan hamkor do‘konida. Kassada QR-kodni ko‘rsating, xodim uni skanerlaydi.',
-    'f.q7': 'Servis qaysi tillarda ishlaydi?',
-    'f.a7': 'O‘zbek va rus tillarida. Tilni istalgan vaqtda almashtirish mumkin.',
-    'c.title': 'Bugun yoqimli sovg‘a qiling',
-    'c.lead': 'Botni oching, sovg‘a tanlang va bir necha daqiqada do‘stingizga yuboring.',
-    'ft.desc': 'O‘zbekiston uchun Telegramdagi virtual sovg‘alar servisi.',
+    'f.title': 'Köp beriladigan savollar',
+    'f.lead': 'Birinçi xariddan oldin eng muhimlari.',
+    'f.q1': 'Sovğani döstimga qanday yuboraman?',
+    'f.a1': '«Mening sovğalarim» bölimida sovğani oçing va uni Telegram orqali döstingizga yuboring. Sovğa darhol qabul qiluvçida paydo böladi.',
+    'f.q2': 'Yuborganimdan keyin sovğadan foydalana olamanmi?',
+    'f.a2': 'Yöq. Sovğaga bölgan huquq qabul qiluvçiga ötadi, sizda esa tarixda «yuborilgan» belgili yozuv qoladi.',
+    'f.q3': 'Sertifikat muddati ötib ketsa nima böladi?',
+    'f.a3': 'Muddati ötgan sertifikatni işlatib bölmaydi. Amal qiliş muddati sertifikat kartasida körsatilgan, xariddan oldin tekşiring.',
+    'f.q4': 'Sovğa uçun pulni qaytarib oliş mumkinmi?',
+    'f.a4': 'Servisning joriy versiyasida xarid yakuniy hisoblanadi: tölangan buyurtmani qaytariş yoki bekor qiliş közda tutilmagan.',
+    'f.q5': 'Animatsion sovğa bilan dökonga boriş kerakmi?',
+    'f.a5': 'Yöq. Animatsion sovğa ilovaning özida oçiladi va töplamingizda qoladi.',
+    'f.q6': 'Sertifikatni qayerda işlatiş mumkin?',
+    'f.a6': 'Sertifikatni çiqargan hamkor dökonida. Kassada QR-kodni körsating, xodim uni skanerlaydi.',
+    'f.q7': 'Servis qaysi tillarda işlaydi?',
+    'f.a7': 'Özbek va rus tillarida. Tilni istalgan vaqtda özgartiriş mumkin.',
+    'c.title': 'Bugun yoqimli sovğa qiling',
+    'c.lead': 'Botni oçing, sovğa tanlang va bir neça daqiqada döstingizga yuboring.',
+    'ft.desc': 'Özbekiston uçun Telegramdagi virtual sovğalar servisi.',
     'ft.buyers': 'Xaridorlarga',
-    'ft.connect': 'Ulanish',
-    'ft.pay': 'To‘lov',
-    'fx.pay': 'to‘lov usullari',
+    'ft.connect': 'Ulaniş',
+    'ft.pay': 'Tölov',
+    'fx.pay': 'tölov usullari',
     'fx.lang': 'ikki til',
-    'fx.time': 'dam olishsiz',
+    'fx.time': 'dam oliş kunisiz',
     'fx.modT': 'Moderatsiya',
     'fx.modS': 'har bir sertifikat',
     'fx.scanT': 'Kamera yoki skaner',
-    'fx.scanS': 'QR-kodni ishlatish uchun',
-    'bp.lgStart': 'Boshlanish',
+    'fx.scanS': 'QR-kodni işlatiş uçun',
+    'bp.lgStart': 'Boşlaniş',
     'bp.lgTask': 'Harakat',
     'bp.lgGw': 'Qaror',
     'bp.lgEnd': 'Yakun',
-    'bp.t1': 'Ulanish va sertifikatni e’lon qilish',
-    'bp.t2': 'Savdo va ishlatish',
-    'bp.start': 'Boshlash',
-    'bp.g1': 'Ulanish usuli',
+    'bp.t1': 'Ulaniş va sertifikatni e’lon qiliş',
+    'bp.t2': 'Savdo va işlatiş',
+    'bp.start': 'Boşlaş',
+    'bp.g1': 'Ulaniş usuli',
     'bp.lForm': 'Ariza',
-    'bp.lManual': 'Qo‘lda',
-    'bp.a1': 'Shakl orqali ariza topshirish',
-    'bp.a2': 'Hamkorga akkaunt yaratish',
-    'bp.a3': 'Hamkorni tekshirish va tasdiqlash',
-    'bp.a4': 'Sertifikat yaratish: summa, tavsif, muddat',
-    'bp.a5': 'Sertifikatni tekshirish',
+    'bp.lManual': 'Qölda',
+    'bp.a1': 'Şakl orqali ariza topşiriş',
+    'bp.a2': 'Hamkorga akkaunt yaratiş',
+    'bp.a3': 'Hamkorni tekşiriş va tasdiqlaş',
+    'bp.a4': 'Sertifikat yaratiş: summa, tavsif, muddat',
+    'bp.a5': 'Sertifikatni tekşiriş',
     'bp.g2': 'Tasdiqlandimi?',
     'bp.yes': 'Ha',
-    'bp.no': 'Yo‘q',
+    'bp.no': 'Yöq',
     'bp.e2': 'E’lon qilinmadi',
     'bp.s2': 'Sertifikat katalogda',
-    'bp.b1': 'Click yoki Payme orqali sotib olish va sovg‘a qilish',
-    'bp.b2': 'Kassada QR-kodni ko‘rsatish',
-    'bp.c1': 'QR-kodni skanerlash',
+    'bp.b1': 'Click yoki Payme orqali sotib oliş va sovğa qiliş',
+    'bp.b2': 'Kassada QR-kodni körsatiş',
+    'bp.c1': 'QR-kodni skanerlaş',
     'bp.g3': 'Sertifikat amal qiladimi?',
-    'bp.c2': 'Ishlatishni tasdiqlash',
-    'bp.e4': 'Rad etildi: muddati o‘tgan yoki allaqachon ishlatilgan',
-    'bp.next': 'Keyingi bosqich: savdo va ishlatish',
-    'bp.prev': 'Oldingi bosqich: ulanish',
-    'rc.eyebrow': 'Qabul qiluvchilarga',
-    'rc.title': 'Sizga sovg‘a qilishdimi?',
-    'rc.lead': 'Sovg‘a Telegram orqali keladi. U bilan nima qilish kerakligi quyida.',
-    'rc.s1t': 'Sovg‘a xabarini oching',
-    'rc.s1p': 'Do‘stingiz sovg‘ani Telegram orqali yuboradi. Uni oching, Tuhfa boti sizga nima sovg‘a qilinganini ko‘rsatadi.',
-    'rc.s2t': 'Sovg‘a sizda saqlanadi',
-    'rc.s2p': '«Mening sovg‘alarim» bo‘limida sovg‘adan foydalanish huquqi bilan yozuvingiz paydo bo‘ladi.',
-    'rc.s3t': 'Oching yoki ishlating',
-    'rc.animT': 'Animatsion sovg‘a',
-    'rc.animP': 'Animatsiya birinchi ko‘rishda ochiladi, sovg‘a to‘plamingizda qoladi.',
+    'bp.c2': 'Işlatişni tasdiqlaş',
+    'bp.e4': 'Rad etildi: muddati ötgan yoki allaqaçon işlatilgan',
+    'bp.next': 'Keyingi bosqiç: savdo va işlatiş',
+    'bp.prev': 'Oldingi bosqiç: ulaniş',
+    'rc.eyebrow': 'Qabul qiluvçilarga',
+    'rc.title': 'Sizga sovğa qilişdimi?',
+    'rc.lead': 'Sovğa Telegram orqali keladi. U bilan nima qiliş kerakligi quyida.',
+    'rc.s1t': 'Sovğa xabarini oçing',
+    'rc.s1p': 'Döstingiz sovğani Telegram orqali yuboradi. Uni oçing, Tuhfa boti sizga nima sovğa qilinganini körsatadi.',
+    'rc.s2t': 'Sovğa sizda saqlanadi',
+    'rc.s2p': '«Mening sovğalarim» bölimida sovğadan foydalaniş huquqi bilan yozuvingiz paydo böladi.',
+    'rc.s3t': 'Oçing yoki işlating',
+    'rc.animT': 'Animatsion sovğa',
+    'rc.animP': 'Animatsiya birinçi körişda oçiladi, sovğa töplamingizda qoladi.',
     'rc.certT': 'Sertifikat',
-    'rc.certP': 'Amal qilish muddati tugashidan oldin hamkor do‘kon kassasida QR-kodni ko‘rsating.',
-    'rc.online': 'tarmoqda',
-    'rc.msg': 'Tug‘ilgan kuning bilan! Senga kichik sovg‘a',
-    'rc.open': 'Sovg‘ani ochish',
-    'rc.saved': 'Sovg‘a «Mening sovg‘alarim»ga saqlandi',
+    'rc.certP': 'Amal qiliş muddati tugaşidan oldin hamkor dökon kassasida QR-kodni körsating.',
+    'rc.online': 'onlayn',
+    'rc.msg': 'Tuğilgan kuning bilan! Senga kiçik sovğa',
+    'rc.open': 'Sovğani oçiş',
+    'rc.saved': 'Sovğa «Mening sovğalarim»ga saqlandi',
     'ap.eyebrow': 'Ariza',
-    'ap.lead': 'Kontaktlaringizni qoldiring. Tekshiruvdan so‘ng administrator hamkor kabinetiga kirishni ochadi, u yerda birinchi sertifikatni yaratasiz.',
+    'ap.lead': 'Kontaktlaringizni qoldiring. Tekşiruvdan söng administrator hamkor kabinetiga kirişni oçadi, u yerda birinçi sertifikatni yaratasiz.',
     'ap.n1': 'Siz ariza yuborasiz',
-    'ap.n2': 'Administrator do‘konni tekshiradi',
-    'ap.n3': 'Hamkor kabineti ochiladi',
+    'ap.n2': 'Administrator dökonni tekşiradi',
+    'ap.n3': 'Hamkor kabineti oçiladi',
     'ap.ask': 'Savollar bormi? Botga yozing',
-    'ap.fShop': 'Do‘kon nomi',
+    'ap.fShop': 'Dökon nomi',
     'ap.fCat': 'Toifa',
-    'ap.fCity': 'Shahar',
-    'ap.fName': 'Aloqa uchun shaxs',
+    'ap.fCity': 'Şahar',
+    'ap.fName': 'Boğlaniş uçun şaxs',
     'ap.fPhone': 'Telefon',
     'ap.fMsg': 'Izoh',
     'ap.c0': 'Tanlang',
-    'ap.c1': 'Kitoblar va kanselyariya',
-    'ap.c2': 'Gullar va sovg‘alar',
+    'ap.c1': 'Kitoblar va kanselyariya buyumlari',
+    'ap.c2': 'Gullar va sovğalar',
     'ap.c3': 'Kafe va restoranlar',
     'ap.c4': 'Kiyim va poyabzal',
-    'ap.c5': 'Go‘zallik va salomatlik',
+    'ap.c5': 'Gözallik va salomatlik',
     'ap.c6': 'Elektronika',
-    'ap.c7': 'Ko‘ngilochar',
-    'ap.c8': 'Boshqa',
-    'ap.send': 'Arizani yuborish',
-    'ap.note': 'Tugmani bosish orqali siz ko‘rsatilgan kontaktlar orqali siz bilan bog‘lanishimizga rozilik bildirasiz.',
+    'ap.c7': 'Köngiloçar',
+    'ap.c8': 'Boşqa',
+    'ap.send': 'Arizani yuboriş',
+    'ap.note': 'Tugmani bosiş orqali siz körsatilgan kontaktlar orqali siz bilan boğlanişimizga rozilik bildirasiz.',
     'ap.okT': 'Ariza yuborildi',
-    'ap.okP': 'Do‘konni tekshirib, ko‘rsatilgan kontaktlar orqali siz bilan bog‘lanamiz.',
-    'pm.roleShop': 'Do‘kon',
+    'ap.okP': 'Dökonni tekşirib, körsatilgan kontaktlar orqali siz bilan boğlanamiz.',
+    'pm.roleShop': 'Dökon',
     'pm.roleTuhfaSub': 'administrator va tizim',
     'pm.roleBuyer': 'Xaridor',
     'pm.r4': 'Katalogda e’lon qilindi',
-    'pm.r6': 'Ishlatildi',
-    'pm.dTitle': 'Sertifikatda nimani ko‘rsatish kerak',
-    'pm.d1': 'Xaridor sertifikatni qayerda ishlatadi',
-    'pm.d2': 'Qat’iy yoki xaridor tanlovi bo‘yicha',
-    'pm.d3': 'Sertifikat bo‘yicha nima xarid qilish mumkin',
-    'pm.d4': 'Bu sanadan keyin sertifikatni ishlatib bo‘lmaydi',
-    'pm.dNote': 'Yuborilgach sertifikat tekshiruvga ketadi va faqat tasdiqlangandan keyin katalogda paydo bo‘ladi.',
-    'pp.howRedeem': 'Ishlatish qanday o‘tadi',
+    'pm.r6': 'Işlatildi',
+    'pm.dTitle': 'Sertifikatda nimani körsatiş kerak',
+    'pm.d1': 'Xaridor sertifikatni qayerda işlatadi',
+    'pm.d2': 'Qat’iy yoki xaridor tanlovi böyiça',
+    'pm.d3': 'Sertifikat böyiça nima xarid qiliş mumkin',
+    'pm.d4': 'Bu sanadan keyin sertifikatni işlatib bölmaydi',
+    'pm.dNote': 'Yuborilgaç sertifikat tekşiruvga ketadi va faqat tasdiqlangandan keyin katalogda paydo böladi.',
+    'pp.howRedeem': 'Işlatiş qanday ötadi',
     'aud.buyers': 'Xaridorlarga',
-    'biz.eyebrow': 'Biznes uchun',
-    'biz.title': 'Do‘kon egasimisiz? Sovg‘a sertifikatlarini Tuhfa orqali soting',
-    'biz.text': 'Ulanish, qoidalar va savollarga javoblar alohida sahifada jamlangan.',
+    'biz.eyebrow': 'Biznes uçun',
+    'biz.title': 'Dökon egasimisiz? Sovğa sertifikatlarini Tuhfa orqali soting',
+    'biz.text': 'Ulaniş, qoidalar va savollarga javoblar alohida sahifada jamlangan.',
     'band.p1': 'Telegramdagi katalog',
     'band.p2': 'Sertifikatlar moderatsiyasi',
     'pp.navBen': 'Afzalliklar',
     'pp.navRules': 'Qoidalar',
-    'pp.apply': 'Ariza topshirish',
-    'pp.how': 'Qanday ulanish mumkin',
-    'pp.eyebrow': 'Biznes uchun Tuhfa',
-    'pp.title': 'Telegramda <em class="ikat-text">sovg‘alar</em> soting',
-    'pp.lead': 'Do‘koningizni Tuhfaga ulang. Sovg‘a sertifikatlaringiz mini-ilova katalogida paydo bo‘ladi, xaridorlar ularni Click yoki Payme orqali to‘lab, do‘stlariga sovg‘a qiladi. Ishlatish uchun telefon kifoya.',
+    'pp.apply': 'Ariza topşiriş',
+    'pp.how': 'Qanday ulaniş mumkin',
+    'pp.eyebrow': 'Biznes uçun Tuhfa',
+    'pp.title': 'Telegramda <em class="ikat-text">sovğalar</em> soting',
+    'pp.lead': 'Dökoningizni Tuhfaga ulang. Sovğa sertifikatlaringiz mini-ilova katalogida paydo böladi, xaridorlar ularni Click yoki Payme orqali tölab, döstlariga sovğa qiladi. Işlatiş uçun telefon kifoya.',
     'pp.uiCabinet': 'Hamkor kabineti',
     'pp.uiVerified': 'Akkaunt tasdiqlangan',
     'pp.uiMyCerts': 'Mening sertifikatlarim',
     'pp.uiFixed': 'Qat’iy',
-    'pp.uiChoice': 'Tanlov bo‘yicha',
+    'pp.uiChoice': 'Tanlov böyiça',
     'pp.uiFrom': '50 000 dan',
-    'pp.uiScan': 'QR-kodni skanerlash',
+    'pp.uiScan': 'QR-kodni skanerlaş',
     'pp.stLive': 'E’lon qilingan',
-    'pp.stWait': 'Tekshiruvda',
+    'pp.stWait': 'Tekşiruvda',
     'pp.chipOk': 'Sertifikat tasdiqlandi',
-    'pp.bEyebrow': 'Do‘kon nimaga ega bo‘ladi',
-    'pp.bTitle': 'Ortiqcha ishsiz sovg‘a sertifikatlari',
+    'pp.bEyebrow': 'Dökon nimaga ega böladi',
+    'pp.bTitle': 'Ortiqça işsiz sovğa sertifikatlari',
     'pp.b1t': 'Yangi savdo kanali',
-    'pp.b1p': 'Do‘koningiz sertifikatlari Telegram ichidagi mini-ilova katalogiga tushadi, xaridorlar sovg‘ani aynan shu yerda tanlaydi.',
-    'pp.b2t': 'Click va Payme orqali to‘lov',
-    'pp.b2p': 'Xaridorlar odatiy usullarda to‘laydi, sotib olingan sertifikat esa darhol ularning «Mening sovg‘alarim» bo‘limida paydo bo‘ladi.',
-    'pp.b3t': 'Bir necha soniyada ishlatish',
-    'pp.b3p': 'QR-kodni telefon kamerasi yoki kassa skaneri bilan skanerlang, tizim ishlatilganini tasdiqlaydi.',
-    'pp.b4t': 'Takrorlanishdan himoya',
-    'pp.b4p': 'QR-kod bir vaqtda ikki joyda ko‘rsatilsa ham, sertifikat faqat bir marta ishlatiladi.',
-    'pr.eyebrow': 'Ishlatish',
-    'pr.lead': 'Kodni telefon kamerasi yoki kassa skaneri bilan skanerlaysiz. Tizim ishlatilganini tasdiqlaydi va qayta foydalanishni bloklaydi.',
-    'pr.s1': 'Xaridor kassada QR-kodni ko‘rsatadi',
+    'pp.b1p': 'Dökoningiz sertifikatlari Telegram içidagi mini-ilova katalogiga tuşadi, xaridorlar sovğani aynan şu yerda tanlaydi.',
+    'pp.b2t': 'Click va Payme orqali tölov',
+    'pp.b2p': 'Xaridorlar odatiy usullarda tölaydi, sotib olingan sertifikat esa darhol ularning «Mening sovğalarim» bölimida paydo böladi.',
+    'pp.b3t': 'Bir neça soniyada işlatiş',
+    'pp.b3p': 'QR-kodni telefon kamerasi yoki kassa skaneri bilan skanerlang, tizim işlatilganini tasdiqlaydi.',
+    'pp.b4t': 'Takrorlanişdan himoya',
+    'pp.b4p': 'QR-kod bir vaqtda ikki joyda körsatilsa ham, sertifikat faqat bir marta işlatiladi.',
+    'pr.eyebrow': 'Işlatiş',
+    'pr.lead': 'Kodni telefon kamerasi yoki kassa skaneri bilan skanerlaysiz. Tizim işlatilganini tasdiqlaydi va qayta foydalanişni bloklaydi.',
+    'pr.s1': 'Xaridor kassada QR-kodni körsatadi',
     'pr.s2': 'Siz kodni skanerlaysiz',
-    'pr.s3': 'Tizim ishlatilganini tasdiqlaydi',
-    'pr.s4': 'Qayta urinish rad etiladi',
+    'pr.s3': 'Tizim işlatilganini tasdiqlaydi',
+    'pr.s4': 'Qayta uriniş rad etiladi',
     'pr.cam': 'Sizning kamerangiz',
-    'pr.n1': 'QR-kod bir vaqtda ikki joyda ko‘rsatilsa ham, sertifikatni ikki marta ishlatib bo‘lmaydi.',
-    'pp.rEyebrow': 'Hamkorlar uchun qoidalar',
-    'pp.rTitle': 'Do‘kon va xaridor uchun shaffof qoidalar',
-    'pp.r1t': 'Tekshiruvdan keyin e’lon qilish',
-    'pp.r1p': 'Sertifikat katalogda faqat administrator tasdiqlaganidan keyin paydo bo‘ladi. Uni mustaqil e’lon qilib bo‘lmaydi.',
-    'pp.r2t': 'Savdodan olish',
-    'pp.r2p': 'Sertifikatni savdodan olish yoki hamkor faoliyatini to‘xtatish faqat servis administratori qo‘lida.',
-    'pp.r3t': 'Sotilganlar kuchda qoladi',
-    'pp.r3p': 'Savdo to‘xtatilsa ham, sotib olingan va hali ishlatilmagan sertifikatlar bekor qilinmaydi. Cheklov faqat yangi savdolarga tegishli.',
-    'pp.r4t': 'Amal qilish muddati',
-    'pp.r4p': 'Muddatni sertifikat yaratishda belgilaysiz. Muddati o‘tgan sertifikatni ishlatib bo‘lmaydi.',
+    'pr.n1': 'QR-kod bir vaqtda ikki joyda körsatilsa ham, sertifikatni ikki marta işlatib bölmaydi.',
+    'pp.rEyebrow': 'Hamkorlar uçun qoidalar',
+    'pp.rTitle': 'Dökon va xaridor uçun şaffof qoidalar',
+    'pp.r1t': 'Tekşiruvdan keyin e’lon qiliş',
+    'pp.r1p': 'Sertifikat katalogda faqat administrator tasdiqlaganidan keyin paydo böladi. Uni mustaqil e’lon qilib bölmaydi.',
+    'pp.r2t': 'Savdodan oliş',
+    'pp.r2p': 'Sertifikatni savdodan oliş yoki hamkor faoliyatini töxtatiş faqat servis administratori qölida.',
+    'pp.r3t': 'Sotilganlar öz kuçida qoladi',
+    'pp.r3p': 'Savdo töxtatilsa ham, sotib olingan va hali işlatilmagan sertifikatlar bekor qilinmaydi. Çeklov faqat yangi savdolarga tegişli.',
+    'pp.r4t': 'Amal qiliş muddati',
+    'pp.r4p': 'Muddatni sertifikat yaratişda belgilaysiz. Muddati ötgan sertifikatni işlatib bölmaydi.',
     'pp.r5t': 'Xarid yakuniy',
-    'pp.r5p': 'Joriy versiyada to‘langan buyurtmani qaytarish yoki bekor qilish ko‘zda tutilmagan.',
-    'pp.r6t': 'Kecha-kunduz',
+    'pp.r5p': 'Joriy versiyada tölangan buyurtmani qaytariş yoki bekor qiliş közda tutilmagan.',
+    'pp.r6t': 'Keça-kunduz',
     'pf.title': 'Hamkorlar savollari',
-    'pf.lead': 'Ulanish va ishlatish haqida qisqacha.',
-    'pf.q1': 'Arizani qanday topshiraman?',
-    'pf.a1': '«Ariza topshirish» tugmasini bosing va shaklni to‘ldiring. Akkauntni servis administratori ham yaratishi mumkin. Kabinetga kirish tekshiruvdan so‘ng ochiladi.',
-    'pf.q2': 'Sertifikatni darhol e’lon qilsa bo‘ladimi?',
-    'pf.a2': 'Yo‘q. Har bir sertifikatni administrator tekshiradi va faqat tasdiqlangach u katalogda paydo bo‘ladi.',
-    'pf.q3': 'Qanday summani ko‘rsatish mumkin?',
-    'pf.a3': 'Qat’iy, masalan 200 000 so‘m, yoki xaridor tanlovi bo‘yicha. Shuningdek tavsif va amal qilish muddatini kiriting.',
-    'pf.q4': 'QR-kodni nima bilan skanerlash kerak?',
-    'pf.a4': 'Telefon kamerasi yoki kassa skaneri bilan. Tizim ishlatilganini darhol tasdiqlaydi.',
-    'pf.q5': 'QR-kod qayta ko‘rsatilsa nima bo‘ladi?',
-    'pf.a5': 'Ishlatish amalga oshmaydi. Sertifikat bir vaqtda ikki joyda urinilsa ham faqat bir marta ishlatiladi.',
-    'pf.q6': 'Savdo to‘xtatilsa, sotilgan sertifikatlar nima bo‘ladi?',
-    'pf.a6': 'Ular amal qilishda davom etadi. Cheklov faqat yangi savdolarga tegishli.',
-    'pc.title': 'Do‘koningizni Tuhfaga ulang'
+    'pf.lead': 'Ulaniş va işlatiş haqida qisqaça.',
+    'pf.q1': 'Arizani qanday topşiraman?',
+    'pf.a1': '«Ariza topşiriş» tugmasini bosing va şaklni töldiring. Akkauntni servis administratori ham yaratişi mumkin. Kabinetga kiriş tekşiruvdan söng oçiladi.',
+    'pf.q2': 'Sertifikatni darhol e’lon qilsa böladimi?',
+    'pf.a2': 'Yöq. Har bir sertifikatni administrator tekşiradi va faqat tasdiqlangaç u katalogda paydo böladi.',
+    'pf.q3': 'Qanday summani körsatiş mumkin?',
+    'pf.a3': 'Qat’iy, masalan 200 000 söm, yoki xaridor tanlovi böyiça. Şuningdek tavsif va amal qiliş muddatini kiriting.',
+    'pf.q4': 'QR-kodni nima bilan skanerlaş kerak?',
+    'pf.a4': 'Telefon kamerasi yoki kassa skaneri bilan. Tizim işlatilganini darhol tasdiqlaydi.',
+    'pf.q5': 'QR-kod qayta körsatilsa nima böladi?',
+    'pf.a5': 'Işlatiş amalga oşmaydi. Sertifikat bir vaqtda ikki joyda urinilsa ham faqat bir marta işlatiladi.',
+    'pf.q6': 'Savdo töxtatilsa, sotilgan sertifikatlar nima böladi?',
+    'pf.a6': 'Ular öz kuçida qoladi. Çeklov faqat yangi savdolarga taalluqli.',
+    'pc.title': 'Dökoningizni Tuhfaga ulang'
   };
   var DYN = {
     ru: { open: 'Открыть подарок', close: 'Упаковать снова', status: '«Анор» сохранён в «Моих подарках»', wait: 'На проверке', live: 'Опубликован', boxAria: 'Открыть подарок', apErrFields: 'Заполните отмеченные поля.', apErrSend: 'Не удалось отправить заявку. Попробуйте ещё раз или напишите в бот.' },
-    uz: { open: 'Sovg‘ani ochish', close: 'Qayta o‘rash', status: '«Anor» «Mening sovg‘alarim»ga saqlandi', wait: 'Tekshiruvda', live: 'E’lon qilindi', boxAria: 'Sovg‘ani ochish', apErrFields: 'Belgilangan maydonlarni to‘ldiring.', apErrSend: 'Arizani yuborib bo‘lmadi. Qayta urinib ko‘ring yoki botga yozing.' }
+    uz: { open: 'Sovğani oçiş', close: 'Qayta öraş', status: '«Anor» «Mening sovğalarim»ga saqlandi', wait: 'Tekşiruvda', live: 'E’lon qilindi', boxAria: 'Sovğani oçiş', apErrFields: 'Belgilangan maydonlarni töldiring.', apErrSend: 'Arizani yuborib bölmadi. Qayta urinib köring yoki botga yozing.' }
   };
   var RU = {};
   $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (!(k in RU)) RU[k] = el.innerHTML.trim(); });
@@ -1759,6 +1845,7 @@ p{margin:0}
     storyScreens.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
     steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
     dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+    if ($('#journey')) $('#journey').setAttribute('data-step', i);
   }
   /* шаги: клик переключает экран, в зоне видимости шаги листаются сами */
   steps.forEach(function (st, i) {
@@ -1896,7 +1983,6 @@ p{margin:0}
     /* hero: появление */
     var intro = G.timeline({ defaults: { ease: 'expo.out' } });
     intro.from('.hero__title .wi', { yPercent: 115, rotate: 5, duration: 1.25, stagger: 0.08 })
-      .from('.hero .eyebrow', { y: 14, opacity: 0, duration: 0.8 }, 0)
       .from('.hero .lead, .hero__actions, .hero .facts', { y: 26, opacity: 0, duration: 1, stagger: 0.1 }, 0.35)
       .from('.hero__stage .layer', { y: 70, opacity: 0, scale: 0.9, duration: 1.4, stagger: 0.09 }, 0.15)
       .from('.bands', { opacity: 0, duration: 1 }, 0.6);
@@ -1941,7 +2027,7 @@ p{margin:0}
     });
 
     /* блоки */
-    G.set('[data-reveal]', { y: 48, opacity: 0 });
+    if ($('[data-reveal]')) G.set('[data-reveal]', { y: 48, opacity: 0 });
     ST.batch('[data-reveal]', {
       start: 'top 90%', once: true,
       onEnter: function (b) { G.to(b, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.1, overwrite: true }); }
@@ -2111,6 +2197,216 @@ p{margin:0}
     G.set('[data-reveal], .wi, .hero *, .step *, .qa, .pstep', { clearProps: 'opacity,transform' });
     scanner.classList.add('is-static');
   }
+})();
+</script>
+
+<script>
+/* v11: движение для графики. Без GSAP или при reduced-motion всё остаётся статичной картинкой */
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, G = window.gsap, ST = window.ScrollTrigger;
+  /* самолётик на кривой: t от 0 до 1, за ним тянется лента длиной tail */
+  function flyer(svg, tail) {
+    var p = svg.querySelector('.fly__trail'), pl = svg.querySelector('.plane'), n = p.getTotalLength(), k = +svg.getAttribute('data-k') || 1;
+    return function (t) {
+      var d = t * n, a = p.getPointAtLength(Math.max(0, d - 2)), b = p.getPointAtLength(Math.min(n, d + 2)), c = p.getPointAtLength(d);
+      var ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3, len = Math.min(d, n * tail);
+      pl.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + k + ',' + (Math.abs(ang) > 95 ? -k : k) + ')');
+      p.style.strokeDasharray = '0 ' + Math.max(0, d - len - 18).toFixed(1) + ' ' + Math.max(0, len - 14).toFixed(1) + ' ' + (n * 2);
+    };
+  }
+  var flies = all('.fly').map(function (s) { return { s: s, go: flyer(s, s.classList.contains('fly--hero') ? 0.34 : 1) }; });
+  if (still || !G || !ST) { flies.forEach(function (f) { f.go(f.s.classList.contains('fly--hero') ? 0.62 : 0.86); }); return; }
+  try {
+    flies.forEach(function (f) {
+      var o = { t: 0 }, up = function () { f.go(o.t); };
+      up();
+      if (f.s.classList.contains('fly--hero')) {
+        var tw = G.fromTo(o, { t: 0 }, { t: 1, duration: 7.5, ease: 'sine.inOut', delay: 1.1, repeat: -1, repeatDelay: 4, onUpdate: up });
+        ST.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: function (s) { tw.paused(!s.isActive); } });
+      } else G.to(o, { t: 1, ease: 'none', onUpdate: up, scrollTrigger: { trigger: f.s.closest('section'), start: 'top 75%', end: 'top -25%', scrub: 0.8 } });
+    });
+    /* город: слои поднимаются при загрузке и расходятся при прокрутке */
+    all('.sky').forEach(function (s, i) {
+      G.from(s, { y: 160 - i * 35, opacity: 0, duration: 1.7, delay: 0.1 + i * 0.12, ease: 'expo.out' });
+      var k = +s.getAttribute('data-sky');
+      if (k) G.to(s, { yPercent: k, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    });
+    if ($('.moon')) G.from('.moon', { y: 260, scale: 0.7, opacity: 0, duration: 2, ease: 'expo.out' });
+    if ($('.thread')) G.to('.thread', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    all('#gifts .cert-stage').forEach(function (c) { c.classList.add('is-shut'); ST.create({ trigger: c, start: 'top 72%', once: true, onEnter: function () { c.classList.remove('is-shut'); } }); });
+    all('.stats').forEach(function (c) { c.classList.add('is-wait'); ST.create({ trigger: c, start: 'top 75%', once: true, onEnter: function () { c.classList.remove('is-wait'); } }); });
+    if ($('.niche')) G.from('.niche', { scale: 0.6, opacity: 0, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.journey__grid', start: 'top 70%', once: true } });
+  } catch (e) { flies.forEach(function (f) { f.go(0.86); }); }
+})();
+</script>
+<script>
+/* v12: ролик играет, только когда его шаг активен и виден на экране */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var vids = [].slice.call(document.querySelectorAll('#journey video')), seen = new Map();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.controls = true; v.loop = false; }); return; }
+  function sync(v) {
+    v.muted = true;
+    if (seen.get(v) && v.classList.contains('is-active')) { if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } }
+    else if (!v.paused) { v.pause(); v.currentTime = 0; }
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); sync(e.target); }); }, { threshold: 0.35 });
+  var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { sync(m.target); }); });
+  vids.forEach(function (v) { io.observe(v); mo.observe(v, { attributes: true, attributeFilter: ['class'] }); });
+})();
+</script>
+<script>
+/* v17: главная — чат в телефоне, сцена, сборка подарка, ролики */
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, all = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches, G = window.gsap, ST = window.ScrollTrigger;
+  var uz = function () { return root.lang === 'uz'; };
+  var c = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, e = function (x) { x = c(x); return x * x * (3 - 2 * x); }, mix = function (a, b, t) { return a + (b - a) * t; };
+
+  /* чат в hero: проигрывается по кругу */
+  var hm = $('#hm'), hs = ['a0', 'a1', 'a2', 'a3'], hi = 0;
+  if (still) hm.classList.add('a0', 'a1', 'a2', 'a3');
+  else { var hv = true; if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { hv = x[0].isIntersecting; }).observe(hm);
+    hm.classList.add('a0'); (function next() { setTimeout(function () { if (hv) { hi++; if (hi < 4) hm.classList.add(hs[hi]); else if (hi > 6) { hs.slice(1).forEach(function (k) { hm.classList.remove(k); }); hi = 0; } } next(); }, 1250); })(); }
+
+  /* сцена */
+  var how = $('.how'), sc = $('#scene'), caps = all('.caps li'), small = matchMedia('(max-width: 880px)'), way = $('#way'), wl = way.getTotalLength();
+  var CAM = [[20, 60, 400, 400], [180, 0, 520, 440], [430, 0, 400, 440], [780, 0, 440, 440]], cols = ['#C24A60', '#DDB477', '#8DB3C8', '#F5F0FA', '#6DBF9C'], conf = [];
+  for (var i = 0; i < 26; i++) { var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('width', 9); r.setAttribute('height', 14); r.setAttribute('fill', cols[i % 5]); $('#conf').appendChild(r); conf.push({ r: r, a: -Math.PI * (0.12 + 0.76 * ((i * 7) % 26) / 25), s: 120 + (i * 37) % 110 }); }
+  function put(id, o, tr) { var x = $(id); x.style.opacity = o; if (tr) x.setAttribute('transform', tr); }
+  function draw(p) {
+    var f = e((p - 0.95) / 0.95), pt = way.getPointAtLength(f * wl), pop = e((p - 0.72) / 0.22), day = e((p - 2.9) / 0.25), open = e((p - 2.05) / 0.2), gone = c((p - 2.8) / 0.15);
+    $('#day').setAttribute('opacity', day); $('#night').style.opacity = 1 - day;
+    put('#think', c(p / 0.15) * (1 - c((p - 0.68) / 0.12)));
+    put('#gift', pop * (1 - gone), 'translate(' + pt.x.toFixed(1) + ' ' + mix(pt.y, 314, e((f - 0.9) / 0.1)).toFixed(1) + ') rotate(' + (Math.sin(f * Math.PI) * 20).toFixed(1) + ') scale(' + (pop * 0.85).toFixed(3) + ')');
+    $('#lid').setAttribute('transform', 'translate(' + (open * 26).toFixed(1) + ' ' + (-open * 40).toFixed(1) + ') rotate(' + (open * 32).toFixed(1) + ')');
+    way.style.opacity = c((p - 0.9) / 0.15) * (1 - c((p - 1.95) / 0.2));
+    var b = c((p - 2.08) / 0.8);
+    conf.forEach(function (k, i) { var q = 1 - Math.pow(1 - b, 2); k.r.setAttribute('transform', 'translate(' + (600 + Math.cos(k.a) * k.s * q * 1.25).toFixed(1) + ' ' + (300 + Math.sin(k.a) * k.s * q * 1.3 + b * b * 130).toFixed(1) + ') rotate(' + (b * 500 + i * 40).toFixed(0) + ')'); k.r.style.opacity = b > 0 && b < 1 ? 1 : 0; });
+    $('#bal').setAttribute('transform', 'translate(0 ' + (Math.sin(p * 6) * 5).toFixed(1) + ')'); $('#fire').style.opacity = p < 2.6 ? 1 : 0;
+    var joy = open * (1 - c((p - 2.75) / 0.1)), hop = joy ? Math.abs(Math.sin((p - 2) * 14)) * 16 * joy : 0;
+    var w1 = e((p - 3.0) / 0.4), out = e((p - 3.68) / 0.16), inn = c((p - 3.38) / 0.06), vis = 1 - inn + c((p - 3.64) / 0.05);
+    var x = mix(mix(756, 972, w1), 868, out), st = (w1 > 0 && w1 < 1) || (out > 0 && out < 1) ? Math.sin(p * 60) : 0;
+    put('#man', c(vis), 'translate(' + x.toFixed(1) + ' ' + (400 - hop - Math.abs(st) * 5).toFixed(1) + ')'); $('#legs').setAttribute('transform', 'skewX(' + (st * 12).toFixed(1) + ')');
+    $('#arms').style.opacity = joy > 0.4 || out > 0.9 ? 1 : 0; $('#arm').style.opacity = joy > 0.4 || out > 0.9 ? 0 : 1; $('#hat').style.opacity = 1 - day; $('#bag').style.opacity = p > 3.62 ? 1 : 0; $('#shoe').style.opacity = p > 3.55 ? 0 : 1;
+    var dr = e((p - 3.28) / 0.1) * (1 - e((p - 3.46) / 0.08)) + e((p - 3.6) / 0.06) * (1 - e((p - 3.8) / 0.1)); $('#door').setAttribute('transform', 'translate(936 0) scale(' + (1 - c(dr) * 0.82).toFixed(3) + ' 1) translate(-936 0)');
+    $('#ctime').textContent = p < 0.95 ? '17:55' : p < 1.95 ? '17:56' : p < 2.92 ? '17:57' : uz() ? 'ERTAGA' : 'ЗАВТРА';
+    $('#ctime').setAttribute('class', p < 2.92 ? '' : 'd');
+    var n = Math.min(3, Math.floor(p)), m = Math.min(3, n + 1), cx = 641;
+    if (small.matches && how.classList.contains('live')) { var t = e((p - n - 0.82) / 0.18), v = CAM[n].map(function (q, i) { return mix(q, CAM[m][i], t); }); sc.setAttribute('viewBox', v.map(function (q) { return q.toFixed(1); }).join(' ')); cx = v[0] + v[2] / 2; } else sc.setAttribute('viewBox', '0 0 1240 460');
+    $('#clock').setAttribute('transform', 'translate(' + (cx - 641).toFixed(1) + ' ' + (small.matches && n === 0 ? mix(56, 0, e((p - 0.82) / 0.18)) : 0).toFixed(1) + ')');
+    caps.forEach(function (li, i) { li.classList.toggle('on', i === n); li.firstElementChild.style.setProperty('--f', c(p - i).toFixed(3)); });
+  }
+  var cp = 0;
+  if (!still && G && ST) {
+    how.classList.add('live'); draw(0); var up = function (s) { cp = s.progress * 3.999; draw(cp); };
+    ST.create({ trigger: '.how__pin', start: 'top top', end: function () { return '+=' + Math.round(innerHeight * 2.8); }, pin: true, anticipatePin: 1, scrub: true, refreshPriority: 2, onUpdate: up, onRefresh: up });
+    ST.sort(); ST.refresh();
+  } else { cp = 2.3; draw(cp); caps.forEach(function (x) { x.classList.add('on'); }); }
+
+  /* собрать подарок */
+  var tm = $('#tm'), go = $('#tgo'), box = $('#heroBox'), stp = 0, sum = 200000, shop, wish, busy = false, ts = [];
+  var W = { ru: ['Отправить другу', 'Открыть как друг', 'Подарить по-настоящему', 'Летит...'], uz: ['Döstga yuboriş', 'Döst kabi oçiş', 'Haqiqiy sovğa qiliş', 'Uçyapti...'] };
+  function words() {
+    var q = W[uz() ? 'uz' : 'ru']; go.textContent = busy ? q[3] : q[stp];
+    all('.sh-v').forEach(function (x) { x.textContent = shop.querySelector('span').textContent; }); all('.am-v').forEach(function (x) { x.textContent = sum.toString().replace(/\B(?=(\d{3})+$)/g, '\u00a0'); });
+    all('#tm .w-v').forEach(function (x) { x.textContent = wish.querySelector('span').textContent; }); all('#tm .gc, #tm .gf').forEach(function (x) { x.style.setProperty('--gc', shop.dataset.c); });
+    $('#sign').textContent = uz() ? 'DÖKON' : 'МАГАЗИН'; draw(cp);
+  }
+  function reset() { ts.forEach(clearTimeout); ts = []; busy = false; stp = 0; tm.className = 'mob pre'; tm.dataset.v = 1; box.classList.remove('is-open'); words(); void tm.offsetWidth; tm.classList.add('pop'); }
+  function later(f, ms) { ts.push(setTimeout(f, still ? 0 : ms)); }
+  function radio(b, fn) { var B = all('button', b); function set(x) { B.forEach(function (y) { y.setAttribute('aria-checked', y === x); y.tabIndex = y === x ? 0 : -1; }); fn(x); } B.forEach(function (x, i) { if (x.getAttribute('aria-checked') === 'true') set(x); x.addEventListener('click', function () { set(x); reset(); }); x.addEventListener('keydown', function (ev) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key]; if (d) { ev.preventDefault(); var n = B[(i + d + B.length) % B.length]; n.focus(); set(n); reset(); } }); }); }
+  radio($('#tsh'), function (x) { shop = x; }); radio($('#tsm'), function (x) { sum = +x.dataset.v; }); radio($('#twi'), function (x) { wish = x; }); reset();
+  go.addEventListener('click', function () {
+    if (busy) return;
+    if (stp === 2) { window.open($('[data-bot]').href, '_blank', 'noopener'); return; }
+    busy = true;
+    if (stp === 0) { tm.classList.remove('pre'); later(function () { tm.classList.add('a3'); }, 1000); later(function () { busy = false; stp = 1; words(); }, 1500); }
+    else { tm.dataset.v = 2; later(function () { if (!box.classList.contains('is-open')) box.click(); }, 700); later(function () { busy = false; stp = 2; words(); $('#tst').textContent = go.textContent; }, 1500); }
+    words();
+  });
+  new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+  /* ролики приложения: идут подряд, как сторис */
+  var V = all('.app6 video'), B = all('.ste button'), cur = 0, seen = false, pf = 0;
+  /* полоса идёт каждый кадр, а не по событиям видео */
+  function run() { var v = V[cur]; if (v.duration) B[cur].firstElementChild.style.setProperty('--f', Math.min(1, v.currentTime / v.duration).toFixed(4)); if (!v.paused && !v.ended) pf = requestAnimationFrame(run); }
+  function load(v) { if (v && !v.src) v.src = v.dataset.src; }
+  function show(n, play) {
+    V[cur].pause(); cur = n; V.forEach(function (v, i) { v.classList.toggle('is-active', i === n); });
+    B.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n); b.firstElementChild.style.setProperty('--f', i < n ? 1 : 0); });
+    load(V[n]); load(V[n + 1]); if (V[n].readyState) V[n].currentTime = 0; if (play) { var p = V[n].play(); if (p) p.catch(function () {}); }
+  }
+  B.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+  V.forEach(function (v, i) { v.addEventListener('playing', function () { cancelAnimationFrame(pf); run(); }); v.addEventListener('ended', function () { if (!still && i === cur) show((i + 1) % V.length, seen); }); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (still) return; load(V[cur]); if (seen) { var p = V[cur].play(); if (p) p.catch(function () {}); } else V[cur].pause(); }, { threshold: 0.4 }).observe($('.app6 .clip'));
+})();
+/* один открытый вопрос и в браузерах без details[name] */
+document.querySelectorAll('.mqa details').forEach(function (d, i, A) { d.addEventListener('toggle', function () { if (d.open) A.forEach(function (x) { if (x !== d) x.open = false; }); }); });
+</script>
+<script>
+/* шапка-остров */
+(function () {
+  var nav = document.getElementById('nav'), box = nav.querySelector('.nav__in'), F = nav.querySelector('.isl__f'), C = nav.querySelector('.isl__c'), B = nav.querySelector('.isl__b'), T = nav.querySelector('.isl__t'), G = nav.querySelector('.isl__go'), L = nav.querySelector('.isl__gl');
+  var small = false, hover = false, open = false, openY = 0, hoverY = 0, away = 0, wait = 0, goOn = false, key = '', still = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* название есть у каждой секции, не только у тех, что в меню */
+  var N = [['.tks', 'Выбор за другом', 'Tanlov döstingizda', 'Подойдёт и вам', 'Sizga ham mos'], ['#story', 'Успеть за минуту', 'Bir daqiqada ulguring'], ['#try', 'Соберите подарок', 'Sovğangizni yarating'], ['#app', '6 лёгких шагов', '6 ta oson qadam'], ['#faq', 'Честные ответы', 'Halol javoblar'], ['#cta', 'Порадуйте друга', 'Döstingizni quvontiring'], ['.biz', 'Есть свой бизнес?', 'Biznesingiz bormi?'], ['#how', 'Как приходит гость', 'Mijoz qanday keladi'], ['#money', 'Сколько заработаете', 'Qança topasiz'], ['#cabinet', 'Попробуйте кабинет', 'Kabinetni sinang'], ['#apply', 'Стать партнёром', 'Hamkor böling']];
+  var biz = !!document.getElementById('money'), was = -1;
+  var secs = N.map(function (n) { return { s: document.querySelector(n[0]), ru: biz && n[3] || n[1], uz: biz && n[4] || n[2] }; }).filter(function (x) { return x.s; });
+  /* наведение на круглую кнопку раскрывает её название, а не всю шапку */
+  function go(on) { if (on === goOn) return; goOn = on; G.classList.toggle('is-on', on); size(); }
+  function size() {
+    var x = small ? C : F, g = goOn ? L.offsetWidth + 36 : 38, w = small ? C.offsetWidth - G.offsetWidth + g : F.offsetWidth;
+    G.style.width = g + 'px'; if (Math.abs(w - (parseFloat(box.style.width) || 0)) > 1) box.style.width = w + 'px'; box.style.height = x.offsetHeight + 'px'; box.style.borderRadius = (small ? 26 : innerWidth < 720 ? 34 : 32) + 'px'; }
+  function state() {
+    var s = scrollY > 120 && !hover && !open;
+    if (s !== small) { small = s; nav.classList.toggle('is-small', s); if (!s) go(false); F.inert = s; C.inert = !s; B.setAttribute('aria-expanded', !s); size(); }
+  }
+  function label() {
+    var n = -1; secs.forEach(function (x, i) { if (x.s.getBoundingClientRect().top < innerHeight * 0.5) n = i; });
+    var w = n < 0 ? 'tuhfa' : secs[n][document.documentElement.lang === 'uz' ? 'uz' : 'ru']; if (w === key) return;
+    var dir = n >= was ? 1 : -1; was = n; key = w; T.textContent = w; if (small) size();
+    if (!still && T.animate) T.animate([{ opacity: 0, transform: 'translateY(' + dir * 22 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,1.32,.4,1)' });
+  }
+  function onScroll() {
+    if (hover && Math.abs(scrollY - hoverY) > 40) hover = false;
+    if (open && Math.abs(scrollY - openY) > 80) open = false;
+    C.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+    label(); state();
+  }
+  /* отсчёт: день считается по Ташкенту, после праздника берётся следующий; дальше 60 дней плашка прячется */
+  var H = nav.querySelector('.hol'), D = [[1, 1, 'Нового года', 'Новый год', 'Yangi yil'], [1, 14, '14 января', '14 января', '14-yanvar'], [3, 8, '8 Марта', '8 Марта', '8-mart'], [3, 21, 'Навруза', 'Навруз', 'Navröz'], [6, 1, '1 июня', '1 июня', '1-iyun'], [9, 1, '1 сентября', '1 сентября', '1-sentabr'], [10, 1, 'Дня учителя', 'День учителя', 'Öqituvçilar kuni']];
+  function hol() {
+    var t = new Date(Date.now() + 18e6), y = t.getUTCFullYear(), now = Date.UTC(y, t.getUTCMonth(), t.getUTCDate()), n = 999, d;
+    D.forEach(function (x) { var a = Date.UTC(y, x[0] - 1, x[1]); if (a < now) a = Date.UTC(y + 1, x[0] - 1, x[1]); a = Math.round((a - now) / 864e5); if (a < n) { n = a; d = x; } });
+    var uz = document.documentElement.lang === 'uz', w = n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 11 || n % 100 > 14) ? 'дня' : 'дней';
+    H.hidden = n > 60; H.firstChild.textContent = n ? (uz ? d[4] + 'ga' : 'До ' + d[2]) : (uz ? 'Bugun' : 'Сегодня'); H.lastChild.textContent = n ? n + (uz ? ' kun' : ' ' + w) : uz ? d[4] : d[3];
+  }
+  hol(); setInterval(hol, 60000);
+  new MutationObserver(hol).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  addEventListener('scroll', onScroll, { passive: true });
+  if (fine) {
+    box.addEventListener('pointermove', function (e) {
+      if (!e.movementX && !e.movementY) return; clearTimeout(away);
+      if (small && G.contains(e.target)) { clearTimeout(wait); wait = 0; go(true); return; }
+      go(false);
+      /* короткая пауза, чтобы успеть довести курсор до кнопки */
+      if (!hover && !wait) wait = setTimeout(function () { wait = 0; hover = true; hoverY = scrollY; state(); }, small ? 170 : 0);
+    });
+    box.addEventListener('pointerleave', function () { clearTimeout(away); clearTimeout(wait); wait = 0; go(false); away = setTimeout(function () { hover = false; state(); }, 280); });
+  }
+  G.addEventListener('focus', function () { if (G.matches(':focus-visible')) go(true); }); G.addEventListener('blur', function () { go(false); });
+  function shut() { if (open) { open = false; state(); } }
+  B.addEventListener('click', function () { open = true; openY = scrollY; state(); var f = F.querySelector('a'); if (f) f.focus({ preventScroll: true }); });
+  document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { shut(); B.focus({ preventScroll: true }); } });
+  F.addEventListener('focusout', function (e) { if (open && e.relatedTarget && !F.contains(e.relatedTarget)) shut(); });
+  nav.querySelector('.lang').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) requestAnimationFrame(function () { var o = nav.querySelector('.lang [aria-pressed=false]'); if (o) o.focus({ preventScroll: true }); }); });
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(F); ro.observe(C); }
+  addEventListener('resize', size);
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  C.inert = true; onScroll(); size(); requestAnimationFrame(function () { requestAnimationFrame(function () { nav.classList.add('is-ready'); }); });
 })();
 </script>
 </body>
